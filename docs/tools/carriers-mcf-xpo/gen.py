@@ -62,122 +62,150 @@ def seam(x1, x2, y):      # 銅對銅混合鍵合
     return ln(x1, y, x2, y, '#d98a2b', 4, ' stroke-dasharray="3 2"')
 
 
-def fau(x1, y1, x2, y2, name='FAU'):
-    return (r(x1, y1, x2, y2, '#ffffff', TEAL, 1.4) + t(x2, y1 - 5, name, 10.5, TEAL, 'end')
-            + ln(x1 - 24, (y1 + y2) / 2, x1, (y1 + y2) / 2, TEAL, 2.4))
+WG = ('#f2c878', '#a96812')      # 聚合物波導：底色、邊線與鏡面
 
 
-# ------------------------------------------------------------------ 五種承載
+def mirror(x1, y1, x2, y2):
+    return ln(x1, y1, x2, y2, WG[1], 2.6, ' stroke-linecap="round"')
+
+
+def fau(px, py, x1, y1, x2, y2, name, fy):      # 立在承載上或晶片旁的方塊：光從左邊水平進來
+    return (r(px + x1, py + y1, px + x2, py + y2, '#ffffff', TEAL, 1.4) + t(px + (x1 + x2) / 2, py + y1 - 7, name, 10.5, TEAL, 'middle')
+            + ln(px + x2, py + fy, px + 301, py + fy, TEAL, 2.6))
+
+
+def fau45(px, py, xm, ym, base, x2):      # 蓋在承載上面的 FAU：光從下面上來，打到左上的 45° 斜面，轉成水平進光纖
+    x0 = xm - 16
+    pts = ((x0, base), (x0, ym + 16), (xm + 10, ym - 10), (x2, ym - 10), (x2, base))
+    return ('<path d="M' + ' L'.join(f'{px + a},{py + b}' for a, b in pts) + f' Z" fill="#ffffff" stroke="{TEAL}" stroke-width="1.4"/>'
+            + mirror(px + x0, py + ym + 16, px + xm + 10, py + ym - 10)
+            + t(px + xm + 18, py + base - 9, 'FAU', 10.5, TEAL, 'middle', True)
+            + t(px + x0 - 3, py + ym + 10, '45° 鏡', 10, WG[1], 'end')
+            + ln(px + x2, py + ym, px + 301, py + ym, TEAL, 2.6))
+
+
+def trough(px, py, x1, x2, y1, depth=16):      # 梯形的聚合物波導槽，兩端斜面就是 45° 鏡
+    pts = ((x1, y1), (x2, y1), (x2 - depth, y1 + depth), (x1 + depth, y1 + depth))
+    return ('<path d="M' + ' L'.join(f'{px + a},{py + b}' for a, b in pts) + f' Z" fill="{WG[0]}"/>'
+            + mirror(px + x1, py + y1, px + x1 + depth, py + y1 + depth) + mirror(px + x2, py + y1, px + x2 - depth, py + y1 + depth))
+
+
+def up(x, y):      # 光往上的箭頭
+    return f'<path d="M{x - 4},{y + 4} L{x},{y - 4} L{x + 4},{y + 4} Z" fill="{LIGHT}"/>'
+
+
+def light(path, dur):
+    return f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, dur)
+
+
+# ------------------------------------------------------------------ 五種承載（對照 Lau 講義 PDF 第 51、52、21 與 40、49、48 頁；講座那份是簡化圖，FAU 位置以 Lau 為準）
 PW, PH = 306, 262
 
 
-def frame(px, py, no, title, what, light, watch):
+def frame(px, py, no, title, what, path, watch):
     o = [r(px, py, px + PW, py + PH, '#fcfbf8', LINE, 1)]
     o.append(f'<circle cx="{px + 22}" cy="{py + 24}" r="11" fill="{INK}"/>')
     o.append(t(px + 22, py + 28.5, no, 12, '#ffffff', 'middle', True))
     o.append(t(px + 40, py + 29, title, 14, INK, '', True) + t(px + 14, py + 54, what, 11.5, MUT))
-    o.append(t(px + 14, py + 232, '光路：' + light, 11.5, TEAL))
+    o.append(t(px + 14, py + 232, '光路：' + path, 11.5, TEAL))
     o.append(t(px + 14, py + 250, '要留意：' + watch, 11.5, '#8f2a22'))
     return ''.join(o)
 
 
-def board(px, py, x1=58, x2=290):
-    return (balls(px + x1, px + x2, py + 191) + r(px + 14, py + 196, px + 292, py + 209, *PCB)
+def board(px, py):
+    return (balls(px + 24, px + 288, py + 191) + r(px + 14, py + 196, px + 292, py + 209, *PCB)
             + t(px + 288, py + 206, '電路板', 10, MUT, 'end'))
 
 
+def package(px, py, bump=True):
+    return (r(px + 24, py + 171, px + 288, py + 187, *PKG) + t(px + 283, py + 183, '封裝基板', 10.5, MUT, 'end')
+            + (bumps(px + 26, px + 286, py + 166, 5, 12) if bump else ''))
+
+
+def stack(px, py, top):      # EIC 疊在 PIC 上；PIC 底在 top+56，凸塊再下去 6
+    return (bumps(px + 112, px + 162, py + top + 56, 6) + bumps(px + 172, px + 190, py + top + 56, 6)
+            + chip(px + 112, py + top + 28, px + 190, py + top + 56, TEAL, 'PIC') + seam(px + 118, px + 184, py + top + 27)
+            + chip(px + 118, py + top, px + 184, py + top + 26, SLATE, 'EIC')
+            + bumps(px + 28, px + 100, py + top + 56, 6) + chip(px + 28, py + top + 22, px + 100, py + top + 56, INK, 'ASIC'))
+
+
+def hole(px, py, x, y1, y2):
+    return r(px + x - 4, py + y1, px + x + 4, py + y2, '#fffdf8')
+
+
 def p1(px, py):
-    o = [frame(px, py, '1', '扇出 RDL', '光引擎與 ASIC 都放在扇出佈線層（模封料＋RDL）上', '聚合物波導＋45° 鏡', '線寬線距下限、翹曲'), board(px, py)]
-    o.append(r(px + 56, py + 160, px + 290, py + 187, *RDL))
-    o.append(t(px + 285, py + 178, '扇出 RDL', 10.5, '#6f5d33', 'end'))
-    o.append(ln(px + 56, py + 173, px + 127, py + 173, '#e3a94a', 7, ' opacity=".8"'))
-    o.append(f'<path d="M{px + 119},{py + 181} L{px + 135},{py + 181} L{px + 135},{py + 165} Z" fill="{AMBER}"/>')
-    o.append(t(px + 140, py + 184, '45° 鏡', 10, AMBER))
-    o.append(bumps(px + 84, px + 170, py + 155) + bumps(px + 198, px + 286, py + 155))
-    o.append(chip(px + 84, py + 127, px + 170, py + 155, TEAL, 'PIC') + seam(px + 92, px + 162, py + 125))
-    o.append(chip(px + 92, py + 97, px + 162, py + 123, SLATE, 'EIC') + chip(px + 198, py + 118, px + 286, py + 155, INK, 'ASIC'))
-    o.append(fau(px + 36, py + 158, px + 56, py + 188))
-    path = f'M{px + 12},{py + 173} L{px + 127},{py + 173} L{px + 127},{py + 146}'
-    o.append(f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, 2.6))
+    o = [frame(px, py, '1', '扇出 RDL', '光引擎與 ASIC 放在薄薄一層扇出佈線層上', '往下進電路板上的波導，再往上進 FAU', '線寬線距下限、翹曲')]
+    o.append(r(px + 14, py + 166, px + 292, py + 211, *PCB) + t(px + 22, py + 206, '電路板', 10, MUT))
+    o.append(trough(px, py, 158, 258, 166) + t(px + 208, py + 195, '聚合物波導', 10, '#7a4a08', 'middle'))
+    o.append(t(px + 155, py + 181, '45° 鏡', 10, WG[1], 'end') + t(px + 261, py + 181, '45° 鏡', 10, WG[1]))
+    for x in (38, 66, 94, 122, 278):
+        o.append(f'<circle cx="{px + x}" cy="{py + 161}" r="5" fill="{GREY}"/>')
+    o.append(r(px + 24, py + 142, px + 288, py + 156, *RDL) + t(px + 30, py + 152.5, '扇出 RDL', 10, '#6f5d33'))
+    o.append(hole(px, py, 168, 141, 157) + hole(px, py, 248, 141, 157) + t(px + 176, py + 152.5, '孔', 10, '#6f5d33') + t(px + 256, py + 152.5, '孔', 10, '#6f5d33'))
+    o.append(stack(px, py, 80) + fau45(px, py, 248, 104, 142, 284))
+    o.append(up(px + 248, py + 128) + light(f'M{px + 168},{py + 124} L{px + 168},{py + 176} L{px + 248},{py + 176} L{px + 248},{py + 104} L{px + 301},{py + 104}', 3.2))
     return ''.join(o)
 
 
 def p2(px, py):
-    o = [frame(px, py, '2', '有機中介層', '多一層有機中介層，光路埋在裡面', '內埋的聚合物波導＋45° 鏡', '熱膨脹（8–18 ppm/°C）'), board(px, py)]
-    o.append(r(px + 56, py + 171, px + 290, py + 187, *PKG) + t(px + 285, py + 183, '封裝基板', 10.5, MUT, 'end'))
-    o.append(bumps(px + 58, px + 288, py + 166, 5, 12))
-    o.append(r(px + 56, py + 137, px + 290, py + 166, *ORG) + t(px + 285, py + 156, '有機中介層', 10.5, '#4d6532', 'end'))
-    o.append(ln(px + 56, py + 152, px + 127, py + 152, '#e3a94a', 7, ' opacity=".8"'))
-    o.append(f'<path d="M{px + 119},{py + 160} L{px + 135},{py + 160} L{px + 135},{py + 144} Z" fill="{AMBER}"/>')
-    o.append(t(px + 140, py + 162, '45° 鏡', 10, AMBER))
-    o.append(bumps(px + 84, px + 170, py + 132) + bumps(px + 198, px + 286, py + 132))
-    o.append(chip(px + 84, py + 105, px + 170, py + 132, TEAL, 'PIC') + seam(px + 92, px + 162, py + 103))
-    o.append(chip(px + 92, py + 75, px + 162, py + 101, SLATE, 'EIC') + chip(px + 198, py + 95, px + 286, py + 132, INK, 'ASIC'))
-    o.append(fau(px + 36, py + 137, px + 56, py + 167))
-    path = f'M{px + 12},{py + 152} L{px + 127},{py + 152} L{px + 127},{py + 124}'
-    o.append(f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, 2.6))
+    o = [frame(px, py, '2', '有機中介層', '多一層有機中介層，波導埋在中介層裡', '往下進中介層裡的波導，再往上進 FAU', '熱膨脹（8–18 ppm/°C）'), board(px, py), package(px, py)]
+    o.append(r(px + 24, py + 128, px + 288, py + 166, *ORG) + t(px + 30, py + 151, '有機中介層', 10.5, '#4d6532'))
+    o.append(trough(px, py, 158, 258, 134) + t(px + 208, py + 162, '聚合物波導', 10, '#7a4a08', 'middle'))
+    o.append(t(px + 155, py + 146, '45° 鏡', 10, WG[1], 'end'))
+    o.append(hole(px, py, 168, 127, 135) + hole(px, py, 248, 127, 135))
+    o.append(stack(px, py, 66) + fau45(px, py, 248, 90, 128, 284))
+    o.append(up(px + 248, py + 114) + light(f'M{px + 168},{py + 110} L{px + 168},{py + 144} L{px + 248},{py + 144} L{px + 248},{py + 90} L{px + 301},{py + 90}', 3.2))
     return ''.join(o)
 
 
 def p3(px, py):
-    o = [frame(px, py, '3', '矽中介層＋矽橋', 'PIC、EIC、ASIC 並排，用小塊矽橋接起來', '從晶片側邊直接進', '光罩面積、TSV 成本、側邊對位'), board(px, py)]
-    o.append(r(px + 56, py + 171, px + 290, py + 187, *PKG) + t(px + 285, py + 183, '封裝基板', 10.5, MUT, 'end'))
-    o.append(bumps(px + 58, px + 288, py + 166, 5, 12))
-    o.append(r(px + 56, py + 134, px + 290, py + 166, *SI))
-    for x in range(66, 290, 12):
+    o = [frame(px, py, '3', '矽中介層＋矽橋', 'PIC、EIC、ASIC 並排，用小塊矽橋接起來', '從 PIC 側邊直接出去', '光罩面積、TSV 成本、側邊對位'), board(px, py), package(px, py)]
+    o.append(r(px + 24, py + 134, px + 288, py + 166, *SI))
+    for x in range(34, 288, 12):
         o.append(ln(px + x, py + 151, px + x, py + 166, '#9aa5b5', 1.2))
-    o.append(t(px + 72, py + 163, '矽中介層（TSV）', 10.5, '#3f4b5e', '', False, ' stroke="#dde1e9" stroke-width="3" paint-order="stroke"'))
-    for a, b in ((104, 150), (176, 222)):
+    o.append(t(px + 282, py + 163, '矽中介層（TSV）', 10.5, '#3f4b5e', 'end', False, ' stroke="#dde1e9" stroke-width="3" paint-order="stroke"'))
+    for a, b in ((92, 138), (164, 210)):
         o.append(r(px + a, py + 135, px + b, py + 149, '#5f6b7d', rx=1) + t(px + (a + b) / 2, py + 146, '矽橋', 10, '#ffffff', 'middle'))
         o.append(seam(px + a, px + b, py + 131.5))
-    for a, b in ((62, 104), (222, 286)):
+    for a, b in ((28, 92), (138, 164), (210, 252)):
         o.append(bumps(px + a, px + b, py + 129))
-    o.append(chip(px + 62, py + 101, px + 120, py + 129, TEAL, 'PIC') + chip(px + 134, py + 101, px + 192, py + 129, SLATE, 'EIC'))
-    o.append(chip(px + 206, py + 101, px + 286, py + 129, INK, 'ASIC'))
-    o.append(fau(px + 38, py + 101, px + 60, py + 129))
-    path = f'M{px + 14},{py + 115} L{px + 78},{py + 115}'
-    o.append(f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, 1.8))
+    o.append(chip(px + 28, py + 101, px + 108, py + 129, INK, 'ASIC') + chip(px + 122, py + 101, px + 180, py + 129, SLATE, 'EIC'))
+    o.append(chip(px + 194, py + 101, px + 252, py + 129, TEAL, 'PIC'))
+    o.append(fau(px, py, 254, 97, 280, 134, 'FAU', 115))
+    o.append(light(f'M{px + 238},{py + 115} L{px + 301},{py + 115}', 1.8))
     return ''.join(o)
 
 
 def p4(px, py):
-    o = [frame(px, py, '4', '玻璃中介層（TGV）', 'EIC 在玻璃上面、PIC 在玻璃下面', '玻璃波導＋耦合器', '玻璃導熱差（k 不到 2 W/m·K）'), board(px, py)]
-    o.append(r(px + 56, py + 171, px + 290, py + 187, *PKG) + t(px + 285, py + 183, '封裝基板', 10.5, MUT, 'end'))
-    for x in (64, 168):
+    o = [frame(px, py, '4', '玻璃中介層（TGV）', 'EIC 在玻璃上面、PIC 在玻璃下面', '玻璃底面的波導，水平進旁邊的耦合器', '玻璃導熱差（k 不到 2 W/m·K）'), board(px, py), package(px, py, False)]
+    for x in (126, 230):
         o.append(r(px + x, py + 132, px + x + 9, py + 171, '#cf9a55'))
-    o.append(r(px + 56, py + 108, px + 184, py + 132, *GLASS))
-    for x in (68, 78, 158, 168, 176):
+    o.append(r(px + 122, py + 108, px + 250, py + 132, *GLASS))
+    for x in (130, 138, 146):
         o.append(ln(px + x, py + 108, px + x, py + 132, '#3f93ad', 1.4))
-    o.append(t(px + 120, py + 124, '玻璃中介層', 10.5, '#0b5a73', 'middle'))
-    o.append(seam(px + 92, px + 150, py + 106) + chip(px + 92, py + 78, px + 150, py + 104, SLATE, 'EIC'))
-    o.append(seam(px + 92, px + 150, py + 134) + chip(px + 88, py + 136, px + 154, py + 161, TEAL, 'PIC'))
-    o.append(ln(px + 56, py + 128.5, px + 96, py + 128.5, '#59b3cc', 5, ' opacity=".9"'))
-    o.append(r(px + 87, py + 130, px + 97, py + 138, '#0b5a73'))
-    o.append(bumps(px + 202, px + 286, py + 166))
-    o.append(chip(px + 202, py + 129, px + 286, py + 166, INK, 'ASIC'))
-    o.append(fau(px + 36, py + 114, px + 56, py + 143, '耦合器'))
-    path = f'M{px + 12},{py + 128.5} L{px + 94},{py + 128.5}'
-    o.append(f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, 2.2))
+    o.append(t(px + 192, py + 120, '玻璃中介層', 10.5, '#0b5a73', 'middle'))
+    o.append(seam(px + 160, px + 210, py + 106) + chip(px + 156, py + 78, px + 214, py + 104, SLATE, 'EIC'))
+    o.append(seam(px + 156, px + 200, py + 134) + chip(px + 152, py + 136, px + 218, py + 161, TEAL, 'PIC'))
+    o.append(ln(px + 206, py + 128.5, px + 250, py + 128.5, '#59b3cc', 5, ' opacity=".95"') + r(px + 206, py + 131, px + 216, py + 137, '#0b5a73'))
+    o.append(bumps(px + 28, px + 104, py + 166) + chip(px + 28, py + 129, px + 104, py + 166, INK, 'ASIC'))
+    o.append(fau(px, py, 252, 114, 278, 171, '光纖耦合器', 128.5))
+    o.append(light(f'M{px + 211},{py + 146} L{px + 211},{py + 128.5} L{px + 301},{py + 128.5}', 2.2))
     return ''.join(o)
 
 
 def p5(px, py):
-    o = [frame(px, py, '5', '玻璃載板，PIC 埋在裡面', '載板本身就是玻璃，PIC 放進凹槽', '玻璃波導', '凹槽良率、壞了難重工'), board(px, py)]
-    o.append(r(px + 56, py + 136, px + 290, py + 184, *GLASS))
-    for y in (133, 182):
-        o.append(r(px + 56, py + y, px + 290, py + y + 4, '#b8a6d8'))
-    for x in range(192, 288, 13):
-        o.append(ln(px + x, py + 138, px + x, py + 182, '#3f93ad', 1.4))
-    o.append(t(px + 239, py + 164, '玻璃載板（TGV）', 10.5, '#0b5a73', 'middle', False, ' stroke="#dcf0f5" stroke-width="4" paint-order="stroke"'))
-    o.append(r(px + 92, py + 137, px + 166, py + 172, '#f6fbfc', '#3f93ad', 1, 0, ' stroke-dasharray="3 2"'))
-    o.append(chip(px + 96, py + 140, px + 162, py + 164, TEAL, 'PIC') + r(px + 96, py + 164, px + 162, py + 170, '#c9b48a'))
-    o.append(seam(px + 102, px + 156, py + 136.5) + chip(px + 100, py + 108, px + 158, py + 134, SLATE, 'EIC'))
-    o.append(bumps(px + 194, px + 286, py + 128))
-    o.append(chip(px + 194, py + 92, px + 286, py + 128, INK, 'ASIC'))
-    o.append(ln(px + 56, py + 152, px + 96, py + 152, '#59b3cc', 6, ' opacity=".9"'))
-    o.append(fau(px + 36, py + 138, px + 56, py + 167, '耦合器'))
-    path = f'M{px + 12},{py + 152} L{px + 112},{py + 152}'
-    o.append(f'<path d="{path}" fill="none" stroke="{LIGHT}" stroke-width="1.8"/>' + dot(path, 1.9))
+    o = [frame(px, py, '5', '玻璃載板，PIC 埋在裡面', '載板本身就是玻璃，PIC 放進凹槽', '玻璃表面的波導，進立在上面的耦合器', '凹槽良率、壞了難重工'), board(px, py)]
+    o.append(r(px + 24, py + 140, px + 288, py + 184, *GLASS) + r(px + 24, py + 136, px + 208, py + 140, '#b8a6d8') + r(px + 24, py + 182, px + 288, py + 186, '#b8a6d8'))
+    for x in range(36, 148, 13):
+        o.append(ln(px + x, py + 140, px + x, py + 182, '#3f93ad', 1.4))
+    o.append(t(px + 86, py + 165, '玻璃載板（TGV）', 10.5, '#0b5a73', 'middle', False, ' stroke="#dcf0f5" stroke-width="4" paint-order="stroke"'))
+    o.append(r(px + 150, py + 141, px + 230, py + 174, '#f6fbfc', '#3f93ad', 1, 0, ' stroke-dasharray="3 2"'))
+    o.append(chip(px + 154, py + 142, px + 226, py + 165, TEAL, 'PIC') + r(px + 154, py + 165, px + 226, py + 171, '#c9b48a'))
+    o.append(seam(px + 160, px + 202, py + 138) + chip(px + 156, py + 108, px + 206, py + 134, SLATE, 'EIC'))
+    o.append(bumps(px + 28, px + 118, py + 130, 6) + chip(px + 28, py + 94, px + 118, py + 130, INK, 'ASIC'))
+    o.append(ln(px + 210, py + 137.5, px + 256, py + 137.5, '#59b3cc', 5, ' opacity=".95"') + t(px + 259, py + 154, '玻璃波導', 10, '#0b5a73', 'middle'))
+    o.append(fau(px, py, 256, 106, 284, 140, '光纖耦合器', 122))
+    o.append(light(f'M{px + 217},{py + 152} L{px + 217},{py + 137.5} L{px + 264},{py + 137.5} L{px + 264},{py + 122} L{px + 301},{py + 122}', 2.2))
     return ''.join(o)
 
 
@@ -188,7 +216,7 @@ def p6(px, py):
     for i in range(5):
         x = px + 34 + i * 54
         o.append(f'<circle cx="{x}" cy="{py + 62}" r="11" fill="{INK}"/>' + t(x, py + 66.5, str(i + 1), 12, '#ffffff', 'middle', True))
-    rows = (('#e3a94a', '1、2　聚合物波導', '便宜；光要靠 45° 鏡轉進晶片'),
+    rows = (('#e3a94a', '1、2　聚合物波導', '便宜；靠 45° 鏡轉彎，光往上進 FAU'),
             (SI[1], '3　矽', '導熱好、線路最細；精密線路只做在小塊矽橋上'),
             (GLASS[1], '4、5　玻璃', '介電損耗低、尺寸穩，適合做大；導熱比矽差'),
             (RED, '5　最難', '載板挖槽、把 PIC 埋進去，壞了不好重工'))
