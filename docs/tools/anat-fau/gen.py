@@ -1,4 +1,4 @@
-# 第 03 章「立體解剖：台積電 COUPE-GC 光引擎的耦光結構」的 SVG 產生器（等角分解圖，2026-10-09 版）。
+# 第 04 章「立體解剖：台積電 COUPE-GC 光引擎的耦光結構」的 SVG 產生器（等角分解圖，2026-10-09 版）。
 # 跑法：PYTHONUTF8=1 python gen.py → new-real.svg（擬真渲染，頁面用這張）、new-pins.html、preview-real.html（可用無頭 Chrome 截圖看）
 #       改完再跑 apply.py 套進 CPO.html。MODE='flat' 的平面畫法還留著（算置中偏移用，也可自己呼叫 render('flat') 看）。
 # 場景座標：x 往右下、y 往左下、z 往上；數字都是場景單位，SCALE 控制整體縮放。

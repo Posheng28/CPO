@@ -1,4 +1,4 @@
-# 三張示意圖：第 06 章「CPO 的五種承載做法」「可插拔模組大小」、第 03 章「一根光纖走更多資料」
+# 三張示意圖：第 03 章「CPO 的五種承載做法」「可插拔模組大小」、第 04 章「一根光纖走更多資料」
 # python gen.py          輸出 carrier5.svg、xpo.svg、mcf.svg 與 preview.html
 # python gen.py --apply  塞進 CPO.html 的 carrier5 / xpo / mcf 標記之間，並複製成 index.html
 import shutil

@@ -1,5 +1,5 @@
 # 把 gen.py 產的 new-real.svg ＋ new-pins.html ＋ 說明列換進 CPO.html 的 #anatB 區塊，
-# 並把 glassbridge.svg 插在第 03 章「Edge vs Grating」小圖後面；同步 index.html（保留 CRLF）。可重跑。
+# 並把 glassbridge.svg 插在第 04 章「Edge vs Grating」小圖後面；同步 index.html（保留 CRLF）。可重跑。
 # 用法：先跑 gen.py，再 PYTHONUTF8=1 python apply.py；說明列文字就在下面的 legend 清單裡改。
 import io, os, shutil
 HERE = os.path.dirname(os.path.abspath(__file__))

@@ -1,4 +1,4 @@
-# 第 06 章「NPO 模組的四種做法」那張 2x2 示意圖
+# 第 03 章「NPO 模組的四種做法」那張 2x2 示意圖
 # python gen.py          只輸出 npo4.svg
 # python gen.py --apply  再把圖塞進 CPO.html 的 npo4-start ~ npo4-end 之間, 並複製成 index.html
 import shutil
