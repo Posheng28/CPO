@@ -1715,6 +1715,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     <tbody>
       <tr><td data-label=""><span class="cv"><b>光引擎放哪</b></span></td><td data-label="可插拔模組"><span class="cv">交換器面板上</span></td><td data-label="NPO 近封裝"><span class="cv">ASIC 旁邊的電路板</span></td><td data-label="CPO 共封裝"><span class="cv">跟 ASIC 封在同一片載板</span></td></tr>
       <tr><td data-label=""><span class="cv"><b>電要走多遠</b></span></td><td data-label="可插拔模組"><span class="cv">15–30 cm</span></td><td data-label="NPO 近封裝"><span class="cv">1–7 cm</span></td><td data-label="CPO 共封裝"><span class="cv">1 cm 內</span></td></tr>
+      <tr><td data-label=""><span class="cv"><b>電通道插損（224G 典型值）</b></span></td><td data-label="可插拔模組"><span class="cv">23–26 dB<small>LPO／LRO</small></span></td><td data-label="NPO 近封裝"><span class="cv">7–9 dB</span></td><td data-label="CPO 共封裝"><span class="cv">約 3 dB</span></td></tr>
       <tr><td data-label=""><span class="cv"><b>功耗</b></span></td><td data-label="可插拔模組"><span class="cv">12–15 pJ/bit</span></td><td data-label="NPO 近封裝"><span class="cv">約省一半</span></td><td data-label="CPO 共封裝"><span class="cv">&lt;5 pJ/bit</span></td></tr>
       <tr><td data-label=""><span class="cv"><b>壞了怎麼辦</b></span></td><td data-label="可插拔模組"><span class="cv">直接抽換</span></td><td data-label="NPO 近封裝"><span class="cv">拔掉光引擎換</span></td><td data-label="CPO 共封裝"><span class="cv">很難單獨更換</span></td></tr>
       <tr><td data-label=""><span class="cv"><b>耦光與測試誰做</b></span></td><td data-label="可插拔模組"><span class="cv">光模組廠<small>封測廠只測電晶片</small></span></td><td data-label="NPO 近封裝"><span class="cv">光模組廠</span></td><td data-label="CPO 共封裝"><span class="cv">封測廠接手<small>晶圓級那兩道在晶圓廠測</small></span></td></tr>
@@ -1722,7 +1723,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
       <tr><td data-label=""><span class="cv"><b>主力時間</b></span></td><td data-label="可插拔模組"><span class="cv">到 2028<small>新規格 XPO、USFP 可能再延長</small></span></td><td data-label="NPO 近封裝"><span class="cv">2027–2029</span></td><td data-label="CPO 共封裝"><span class="cv">2028 以後</span></td></tr>
     </tbody>
   </table>
-  <p class="fn cite">出處：元大 2026-09-21、中信 2026-09-24。</p>
+  <p class="fn cite">出處：元大 2026-09-21、中信 2026-09-24。電通道插損：Simple Tech Trend 2026-09-14（轉述美團於 CIOE 2026-09-09 芯·光論壇簡報）。</p>
 
   <h3 class="sub">NPO 與 CPO 各用哪些零件</h3>
   <p class="note rv"><b>NPO 與 CPO 的光學零件幾乎一樣，差在電與封裝。</b>光引擎、FAU 兩邊都要；NPO 多一個插座，CPO 要先進封裝與大尺寸載板。</p>
@@ -2030,6 +2031,8 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
       <h4>外置式 ELS / ELSFP（主流）</h4>
       <div class="r-row"><span class="k">做法</span><span class="v">雷射拉出封裝、放模組外，保偏光纖（PMF）導光進來</span></div>
       <div class="r-row"><span class="k">優點</span><span class="v">熱管理好、可熱插拔維修、可靠度高</span></div>
+      <div class="r-row"><span class="k">放法</span><span class="v">放在主機板上的 ELS：與 ASIC 熱隔離，但不能從面板更換；插在面板上的 ELSFP：可以從面板更換、可以備援</span></div>
+      <div class="r-row"><span class="k">功率</span><span class="v">Lumentum 的高功率 CW 雷射晶片在 50°C 最高 350 mW（70°C 為 235 mW）；它的 8 波長 ELSFP 每個波長在光纖端最高約 24 dBm（約 250 mW），讓多顆光引擎共用一個雷射模組</span></div>
       <div class="r-row"><span class="k">代價</span><span class="v">要分光：Open CPX 規格裡，一條雷射光纖至少要分給 3 或 4 個發射通道（依模組通道數），雷射功率要夠大，還要扣掉分光損耗</span></div>
       <div class="r-row"><span class="k">廠商</span><span class="v">NVIDIA、OCI 陣營、聯鈞(3450)、Lumentum、Coherent</span></div>
     </div>
@@ -2038,6 +2041,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
       <div class="r-row"><span class="k">做法</span><span class="v">雷射晶片先貼在小載台上（CoS），整組放進光引擎模組，從側邊把光打進矽光晶片</span></div>
       <div class="r-row"><span class="k">優點</span><span class="v">省掉保偏光纖與面板上的雷射插槽，光路最短</span></div>
       <div class="r-row"><span class="k">缺點</span><span class="v">模組變大、雷射的熱留在模組裡；雷射壞了要換整顆模組</span></div>
+      <div class="r-row"><span class="k">實例</span><span class="v">TeraHop 展示把雷射直接做進光引擎模組，省去面板 ELSFP、保偏光纖與一組連接器，稱光路損耗可少約 3 dB，雷射功率需求跟著降低</span></div>
       <div class="r-row"><span class="k">廠商</span><span class="v">Coherent：把高功率 CW 雷射列為這種 NPO 的光源；這類雷射目前每月出貨數百萬顆，對象是可插拔模組</span></div>
     </div>
     <div class="route" style="--rc:#7a5cb8">
@@ -2047,7 +2051,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
       <div class="r-row"><span class="k">缺點</span><span class="v">混合製程、雷射可靠度較差；廠商：Intel、Dust Photonics（被 Credo 併）</span></div>
     </div>
   </div>
-  <p class="fn cite">出處：Simple Tech Trend〈看懂 NPO 近封裝光學〉2026-11、〈Open CPX 1.0 拆解〉2026-09-18（Open CPX MSA 規格 Rev 1.0，2026-09-16：16／18／32／36 通道的模組，外置雷射光纖上限 4／6／8／12 條）；Coherent 的說法見 Futurum 2026-09-23（PhotonLink 發表會 2026-09-21）。</p>
+  <p class="fn cite">出處：Simple Tech Trend〈看懂 NPO 近封裝光學〉2026-11、〈Open CPX 1.0 拆解〉2026-09-18（Open CPX MSA 規格 Rev 1.0，2026-09-16：16／18／32／36 通道的模組，外置雷射光纖上限 4／6／8／12 條）；Coherent 的說法見 Futurum 2026-09-23（PhotonLink 發表會 2026-09-21）。TeraHop：Simple Tech Trend 2026-09-23、2026-10-20（轉述 TeraHop 於 ECOC 2026、OCP 2026 簡報）。放法與功率：Lumentum 簡報（EPIC Photonics for AI Datacenters，2026-11-16，第 4 頁）、Lumentum UHP 雷射產品頁、Lumentum ECOC 2026 新聞稿 2026-09-21。</p>
 
     <div class="note rv"><b>矽光子為什麼會贏 EML：成本。</b>1.6T 模組的光源，矽光方案用 4 顆 CW 雷射約 US$24，EML 方案要 8 顆約 US$160–200；矽光占光模組金額 2025 年 28% → 2028 年 62%。<span class="fn-in cite">高盛、Cignal，永豐 2026-09 轉引</span></div>
 
@@ -2067,8 +2071,8 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     <div class="wall"><span class="wn">②</span><b>耦合</b><p>LED 的光往四面八方散，要塞進很細的光纖，損耗很大。</p></div>
     <div class="wall"><span class="wn">③</span><b>巨量轉移</b><p>顯示器 99.9% 就夠，光通訊要 99.9999%。1.6T 需要 800 顆 LED 對 800 根光纖——同一個 N 次方問題（第 05 章）。</p></div>
   </div>
-  <p class="who rv"><b>誰在做</b><br>Micro LED：Microsoft 與聯發科(2454)；Avicena 與台積電（目標 2027 商轉）；Credo；友達(2409)、富采(3714)、鼎元(2426) 合作；錼創(6854)<br>VCSEL：穩懋(3105)、全新(2455)、環宇-KY(4991)</p>
-  <p class="fn">功耗各家量法不同，只看排序。<span class="cite">出處：凱基 2026-04-17、群益 2026-05-14／09-23、中信 2026-09-24、Threads 貼文 2026-09-26。</span></p>
+  <p class="who rv"><b>誰在做</b><br>Micro LED：Microsoft 與聯發科(2454)；Avicena 與台積電（目標 2027 商轉）；友達(2409)、富采(3714)、鼎元(2426) 合作；錼創(6854)<br>VCSEL：Credo（1.6T 主動光纜：最遠 50 公尺、每端約 12 W、不用 DSP，2027 年出貨；也買下 microLED 新創 Hyperlume）、穩懋(3105)、全新(2455)、環宇-KY(4991)<br>標準：OCP 在 2026 年 10 月成立 SRMO（短距微發光元件光學）工作組，Credo 發起，首批有貿聯-KY(3665)、正崴(2392)、SENKO 等光纖、連接器與光源廠，以及一家雲端業者，規格目標 2027 年通過</p>
+  <p class="fn">功耗各家量法不同，只看排序。表裡的 pJ/bit 只算光學：Arista 指出 8×50G NRZ 的 VCSEL 光學約 1 pJ/bit，但晶片吐出的是 400G PAM4，要先經過一顆 8:1 反向 GearBox，這顆約 4 pJ/bit。<span class="cite">出處：凱基 2026-04-17、群益 2026-05-14／09-23、中信 2026-09-24、Threads 貼文 2026-09-26。Credo 新聞稿 2026-10-12（ZeroFlap 主動光纜、OCP SRMO）；ams OSRAM 新聞稿 2026-10-13；Simple Tech Trend 2026-09-23（Arista ECOC 2026）、2026-10-20、2026-11-12（Credo 用 micro VCSEL）。</span></p>
 
   <h3 class="sub">一根光纖走更多資料：多波長與多核光纖</h3>
   <p class="lede">一台 CPO 交換器要理上千條光纖，再加下去會塞不下。除了把單通道拉快，還有兩種做法可以同時用：<b>一條芯走多種波長</b>（WDM），<b>一根光纖裡做多條芯</b>（多核光纖 MCF）。</p>
@@ -3211,12 +3215,12 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
   <h3 class="sub">關鍵時程</h3>
   <div class="tl-track rv">
     <div class="tl-item"><div class="yr">2026</div><div class="ev"><b>CPO 出貨元年，不是放量年</b>：NVIDIA、Broadcom 的 CPO 交換器已出貨；1.6T 可插拔仍是主力</div></div>
-    <div class="tl-item"><div class="yr">2027</div><div class="ev"><b>NPO 放量</b>（下半年）；機櫃之間的 Scale-Up 開始用光；3.2T 驗證。<b>CPO 隔年能不能放量看三件事</b>：PIC 平台認證、縮短測試時間、導入被動對位</div></div>
+    <div class="tl-item"><div class="yr">2027</div><div class="ev"><b>NPO 放量</b>（下半年）；機櫃之間的 Scale-Up 開始用光；3.2T 驗證；騰訊 3.2T NPO 的 512 卡超節點預計 2026 年底到 2027 年第一季部署；NPO 標準目標年中後發布（IPEC 7.2T 6 月、OIF 12.8T 8 月）。<b>CPO 隔年能不能放量看三件事</b>：PIC 平台認證、縮短測試時間、導入被動對位</div></div>
     <div class="tl-item"><div class="yr">2028</div><div class="ev"><b>機櫃內 Scale-Up</b>；400G/lane 讓 CPO 從可選變必要；CPO 與 NPO 約各半；雷射短缺才緩解</div></div>
     <div class="tl-item"><div class="yr">2029</div><div class="ev">SemiAnalysis：<b>CPO Scale-Up 大量導入</b>（原本市場估 2028）</div></div>
     <div class="tl-item"><div class="yr">2030</div><div class="ev">AI 光連結市場 <b>&gt;900 億美元</b>；CPO 滲透率各家估 11%～35%（口徑不同）</div></div>
   </div>
-  <p class="fn cite">出處：群益 2026-09-23、永豐 2026-09-21、中信 2026-09-24（轉引 SemiAnalysis）、BofA／Lumentum、工研院、TrendForce（2027 年三件事：高樂耘，TechNews 2026-11-05）。</p>
+  <p class="fn cite">出處：群益 2026-09-23、永豐 2026-09-21、中信 2026-09-24（轉引 SemiAnalysis）、BofA／Lumentum、工研院、TrendForce（2027 年三件事：高樂耘，TechNews 2026-11-05）。騰訊：第一財經 2026-07-22、Simple Tech Trend 2026-09-14（CIOE 投影片）；NPO 標準：OIF 新聞稿 2026-06-04（12.8T NPO 立項）、Simple Tech Trend 2026-07-19、2026-09-14（發布月份）。</p>
 
   <div class="callout rv pts"><span class="cl-k">OIF 把資料中心網路分成三種</span>
     <ol>
@@ -3285,7 +3289,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     <g font-size="11.5" fill="#333a45"><text x="60" y="118">· 微環 MRM DWDM 調變</text><text x="60" y="138">· 自家 CW-DFB 雷射陣列</text><text x="60" y="158">· 綁 台積COUPE／Coherent／Lumentum</text></g>
     <circle cx="410" cy="105" r="24" fill="#1c1f26"/><text x="410" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Georgia,serif">VS</text>
     <rect x="450" y="40" width="330" height="130" fill="#f5f2fb" stroke="#7a5cb8" stroke-width="1.6"/>
-    <text x="615" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#5e46a0" font-family="Georgia,PMingLiU,serif">Meta＋Broadcom＋AMD　OCI</text>
+    <text x="615" y="70" text-anchor="middle" font-size="15" font-weight="800" fill="#5e46a0" font-family="Georgia,PMingLiU,serif">OCI MSA（開放標準）</text>
     <text x="615" y="92" text-anchor="middle" font-size="11.5" fill="#5d6675">開放標準 · 買方結盟</text>
     <g font-size="11.5" fill="#333a45"><text x="470" y="118">· 級聯微環 MRR DWDM（NRZ）</text><text x="470" y="138">· 強制外接雷射 ELS（ELSFP）</text><text x="470" y="158">· 單纖雙向 · 省功耗／可維修</text></g>
   </svg>
@@ -3299,10 +3303,12 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
       <div class="r-row"><span class="k">光源</span><span class="v">8 通道 DWDM CW-DFB 雷射陣列 + ELSFP</span></div>
       <div class="r-row"><span class="k">封裝</span><span class="v">台積 COUPE + 3D SoIC-X；光進 interposer</span></div>
       <div class="r-row"><span class="k">綁定</span><span class="v">Coherent、Lumentum、上詮、台積電</span></div>
+      <div class="r-row"><span class="k">另外</span><span class="v">也是 OCI MSA 創始成員</span></div>
     </div>
     <div class="route" style="--rc:#7a5cb8">
-      <h4>Meta＋Broadcom＋AMD（OCI 開放標準）</h4>
-      <div class="r-row"><span class="k">定位</span><span class="v">買方、交換器、光學與處理器廠結盟，推開放標準對抗 NVIDIA</span></div>
+      <h4>OCI MSA（開放標準）</h4>
+      <div class="r-row"><span class="k">成員</span><span class="v">2026 年 3 月成立；創始成員 AMD、Broadcom、Meta、Microsoft、NVIDIA、OpenAI；第一版規格（v1.0）由 AMD、Broadcom、Meta 編輯</span></div>
+      <div class="r-row"><span class="k">定位</span><span class="v">買方、交換器、光學與處理器廠一起訂 AI scale-up 光學鏈路的開放規格，板上光學、封裝整合、中介層整合都適用</span></div>
       <div class="r-row"><span class="k">調變</span><span class="v">級聯微環 MRR DWDM，53.125Gbaud <b>NRZ</b>（不用 PAM4）×4λ</span></div>
       <div class="r-row"><span class="k">光源</span><span class="v">強制外接雷射 ELS，走 OIF ELSFP</span></div>
       <div class="r-row"><span class="k">特色</span><span class="v">單纖雙向（砍一半光纖）、省功耗、可維修</span></div>
@@ -3329,7 +3335,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     </tbody>
   </table>
   <p class="note rv"><b>兩邊通吃的台廠：上詮、波若威、日月光、致茂。</b>不用賭哪個陣營贏。</p>
-  <p class="fn cite">出處：永豐 2026-09-21 專家簡報（無評等）。</p>
+  <p class="fn cite">出處：永豐 2026-09-21 專家簡報（無評等）。OCI MSA 官網（2026-03-12 成立公告）、OCI MSA 200G Line Interface Specification v1.0（2026-03-11）。</p>
 
   <div class="callout rv"><span class="cl-k">第三種看法</span>
     Winzer/Nubis 押「單波長線性光學（LPO/CPO）」，明確反對 WDM，認為 AI 叢集用單波長多光纖更簡單。<b>單波長與 DWDM 多波長</b>哪一邊對，還沒有定論。
@@ -3879,8 +3885,10 @@ const chain=[
    {lead:1,rk:"★ 重點",nm:"貿聯-KY",tk:"3665",cls:"tw",ro:"銅光雙軌互連；CPO 連接器＋FAU/Shuffle Box。",
     tech:"策略「架構中立」(銅+光+電)；併新富生光電切入 <b>FAU/MPO/MMC/Shuffle Box</b>；<b>CPO 交換機連接器已送樣認證、進度略優預期</b>；224G AEC/AOC 已量產。",
     mc:"光通產品 2H26 產能擴數倍；已送樣 102.4T CPO 交換器內連線",
-    hl:"大摩 Buy、TP 900(2027E EPS 109.67)；NVIDIA 整櫃解方",
+    hl:"大摩 Buy、TP 900(2027E EPS 109.67)；NVIDIA 整櫃解方；OCP SRMO 工作組首批成員（2026-10）",
     src:"https://news.cnyes.com/news/id/6487275"},
+   {nm:"正崴",tk:"2392",cls:"tw",ro:"連接器與線纜廠；2026 年 10 月成為 OCP SRMO（短距微發光元件光學）工作組首批成員",
+    src:"Credo 新聞稿 2026-10-12"},
    {nm:"嘉基",tk:"6715",cls:"tw",ro:"FA 後端的 MT／MMC 小型高密度連接器＋機內光纖（CPO 交換器新增元件）。",
     tech:"中信 2026-09-24：FA 需要連接器接機內光纖再傳到面板，連接器體積小、佈線密度高，難度提升；凱基 2026-04-17 列為 2028 scale-up 受惠。",
     mc:"CPO 交換器新增的元件；凱基列為 2028 年 scale-up 受惠",
