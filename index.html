@@ -2625,7 +2625,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     <div class="ch-no">06</div>
     <div class="ch-tt"><h2>檢測：CPO 從晶圓測到模組（Insertion 1–5）</h2></div>
   </div>
-  <p class="lede">主線五道，從晶圓一路測到模組；第 3 道分晶粒級 3 與封裝級 3.5，第 4 道分光測與電測，2027 年起電測改成光電一起測。測試成本約占矽光元件總成本 75%（成熟 InP 雷射只有 29%）；光引擎一旦和 ASIC 封在一起，任何一顆有瑕疵整顆報廢（3000W 的 ASIC 可能上萬美元），估 2027 年測試架構收斂。</p>
+  <p class="lede">主線 Insertion 1–5，從晶圓一路測到模組；第 3 道分晶粒級 3 與封裝級 3.5，第 4 道分光測與電測，2027 年起電測改成光電一起測。測試成本約占矽光元件總成本 75%（成熟 InP 雷射只有 29%）；光引擎一旦和 ASIC 封在一起，任何一顆有瑕疵整顆報廢（3000W 的 ASIC 可能上萬美元），估 2027 年測試架構收斂。</p>
 
   <div class="callout rv pts"><span class="cl-k">停機成本</span>
     <span class="pnt" data-n="1">512K GPU 叢集若 10% 停機，每日損失 300 萬美元；矽光模組可靠度需 FIT&lt;1（近乎零失效），所以一定要全檢。</span><span class="pnt" data-n="2">更上游還有 <b>Insertion 0／入料檢</b>：光焱(7728) 的晶圓級光學缺陷檢測在 PIC 還沒封裝前先抓瑕疵。</span>
@@ -2643,42 +2643,24 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
 
   <h3 class="sub">一張表看懂每一道</h3>
   <table class="tbl full stack-m rv">
-    <thead><tr><th>道</th><th>測什麼</th><th>在哪測</th><th>設備與國際廠</th><th>台廠與進度</th></tr></thead>
+    <thead><tr><th>道</th><th>測什麼</th><th>在哪測</th><th>台廠</th></tr></thead>
     <tbody>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 1</b></span></td><td data-label="測什麼"><span class="cv">鍵合前 PIC、EIC 晶圓分開測；PIC 單面頂測光功率、損耗與暗電流，EIC 測電性。</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="設備與國際廠"><span class="cv">單面探針台＋ATE。<br>Advantest、Teradyne、TEL、FormFactor、TechnoProbe、ficonTEC。</span></td><td data-label="台廠與進度"><span class="cv">漢測：TestMate 預計 2027 第一季送驗（2026-11）。<br>光焱：NightJar-H 目標年底完成量產驗證（2026-09）。<br>致茂：晶圓針測方案認證中（2026-10）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 1.5</b></span></td><td data-label="測什麼"><span class="cv">鍵合後晶圓快速光學篩選；光焱提出，用來先抓鍵合後光損缺陷。</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="設備與國際廠"><span class="cv">高通量光譜成像檢測機。</span></td><td data-label="台廠與進度"><span class="cv">光焱：以 NightJar-H 做鍵合後快篩（2026-09）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 2</b></span></td><td data-label="測什麼"><span class="cv">EIC＋PIC 鍵合後晶圓雙面光電同測；上方電探針、下方光纖探測。早期試測一片要 20 小時，依客戶與通道數而異。</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="設備與國際廠"><span class="cv">雙面探針台＋ATE。<br>ficonTEC、FormFactor、Teradyne、Advantest。</span></td><td data-label="台廠與進度"><span class="cv">旺矽：首家客戶預計 12 月出認證結果，新增第二家客戶（2026-11）。<br>漢測：組裝 ficonTEC INS-2，目標 2027 第一季樣機、下半年放量（2026-11）。<br>精測：Insertion 2、3 較有進展（2026-11）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 3</b></span></td><td data-label="測什麼"><span class="cv">切割後單顆光引擎，測 DC、高速功能、光學環回與 S 參數，篩出良品光引擎（KGOE）。</span></td><td data-label="在哪測"><span class="cv">晶圓廠、封測廠</span></td><td data-label="設備與國際廠"><span class="cv">晶粒探針台＋主動對位。<br>TEL、ficonTEC、Teradyne、Advantest。</span></td><td data-label="台廠與進度"><span class="cv">旺矽：六家客戶已交三家工程機，估 2027 上半年轉量產單（2026-11）。<br>大銀微系統：8 月已獲量產續單（2026-11）。<br>欣銓：已切入，CPO 至少三家客戶（2026-10）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 3.5</b></span></td><td data-label="測什麼"><span class="cv">裝進次封裝或測試座的光引擎全檢，加測雷射可靠度與外部雷射光源，合格再接 ASIC。</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="設備與國際廠"><span class="cv">光引擎光電測試機＋光電測試座。<br>Teradyne、Advantest、Anritsu。</span></td><td data-label="台廠與進度"><span class="cv">致茂：已接 2027 第一季量產訂單（2026-10）。<br>穎崴：少量工程導入，預計 2027 小量、2028–29 放量（2026-11）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 4O</b></span></td><td data-label="測什麼"><span class="cv">完整 CPO 模組的光傳輸、插入損耗與光學環回。</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="設備與國際廠"><span class="cv">模組光測機＋自動光纖對接。<br>Keysight、VIAVI、Anritsu、SENKO。</span></td><td data-label="台廠與進度"><span class="cv">致茂：已隨客戶試產出貨，接到 2027 第一季量產單（2026-10）。<br>穎崴：HyperSocket 支援 3,000W 以上液冷散熱（2026-11）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 4E → 4EO</b></span></td><td data-label="測什麼"><span class="cv">2025–26 年測模組電性；2027 年起光電同測，測誤碼率、訊號與雙區溫控。</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="設備與國際廠"><span class="cv">ATE＋ATC 分選機＋光學測試板。<br>Teradyne、Advantest。</span></td><td data-label="台廠與進度"><span class="cv">鴻勁：光電同測機已於 10 月底備妥，11–12 月整合驗證中（2026-11）。<br>致茂：3160-H 高功耗 FT Handler 認證中（2026-10）。<br>穎崴：液冷 HyperSocket（2026-11）。</span></td></tr>
-      <tr><td data-label="道"><span class="cv"><b>Insertion 5</b></span></td><td data-label="測什麼"><span class="cv">可能新增的系統級測試；模擬真實網路流量與長時高溫運作。</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="設備與國際廠"><span class="cv">SLT 系統＋高功耗分選機＋測試座。<br>Advantest。</span></td><td data-label="台廠與進度"><span class="cv">致茂：CPO SLT 設備還在認證（2026-10）。<br>穎崴：E-Flux 7.0 提供 7,000W 液冷溫控（2026-11）。<br>大銀微系統：定位平台應用於 OE 測試與 SLT（2026-11）。</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 1</b></span></td><td data-label="測什麼"><span class="cv">鍵合前 PIC／EIC 晶圓分開測</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="台廠"><span class="cv">漢測、光焱、致茂</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 1.5</b></span></td><td data-label="測什麼"><span class="cv">鍵合後晶圓快速光學篩選</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="台廠"><span class="cv">光焱</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 2</b></span></td><td data-label="測什麼"><span class="cv">EIC＋PIC 鍵合後晶圓雙面光電同測</span></td><td data-label="在哪測"><span class="cv">晶圓廠</span></td><td data-label="台廠"><span class="cv">旺矽、漢測、精測</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 3</b></span></td><td data-label="測什麼"><span class="cv">切割後單顆光引擎全檢，篩出 KGOE</span></td><td data-label="在哪測"><span class="cv">晶圓廠、封測廠</span></td><td data-label="台廠"><span class="cv">旺矽、大銀微系統、欣銓</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 3.5</b></span></td><td data-label="測什麼"><span class="cv">光引擎裝進次封裝或測試座後全檢</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="台廠"><span class="cv">致茂、穎崴</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 4O</b></span></td><td data-label="測什麼"><span class="cv">CPO 模組光傳輸、插入損耗與光學環回</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="台廠"><span class="cv">致茂、穎崴</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 4E → 4EO</b></span></td><td data-label="測什麼"><span class="cv">2025–26 測電性；2027 起光電同測</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="台廠"><span class="cv">鴻勁、致茂、穎崴</span></td></tr>
+      <tr><td data-label="道"><span class="cv"><b>Insertion 5</b></span></td><td data-label="測什麼"><span class="cv">系統級測試：真實流量與長時高溫</span></td><td data-label="在哪測"><span class="cv">封測廠</span></td><td data-label="台廠"><span class="cv">致茂、穎崴、大銀微系統</span></td></tr>
     </tbody>
   </table>
   <p class="fn">老化（Burn-in）有的流程在 Insertion 1 後與 Insertion 4 後各加一道，光焱、致茂、穎崴有相關方案。<span class="cite">出處：摩根士丹利 2026-10-09 簡報第 49 頁、2026-10-26 報告；ficonTEC SEMICON Taiwan 簡報 2026-09-01、官方公告 2026-10-01／11-16；光焱 2026-09-17 法說；致茂 2026-10-29 法說；旺矽 2026-11-16 法說；漢測 2026-11-16 法說；穎崴 2026-11-26 法說；大銀微系統 2026-11-11 法說；欣銓 2026-10-27 法說；精測 2026-11-30 法說；鴻勁 2026-10-28 法說、經濟日報 2026-11-28；永豐 2026-12-01 簡報第 15 頁。</span></p>
 
-  <h3 class="sub">Insertion 3 和 3.5 差在哪</h3>
-  <p class="note rv">有的測試流程把第 3 道再拆成兩段：晶粒級的 3 與封裝級的 3.5，測的都是光引擎，差在光引擎有沒有先裝進封裝或測試座。</p>
-  <div class="routes rv">
-    <div class="route" style="--rc:#0e6e8c">
-      <h4>Insertion 3（晶粒級）</h4>
-      <div class="r-row"><span class="k">測什麼</span><span class="v">剛切下的單顆光引擎，扎針、主動對位，篩出良品光引擎（KGOE）</span></div>
-      <div class="r-row"><span class="k">在哪測</span><span class="v">晶圓廠、封測廠都可能</span></div>
-      <div class="r-row"><span class="k">設備</span><span class="v">TEL：晶粒探針台。<br>旺矽：晶粒探針台。<br>ficonTEC：由漢測在台組裝。<br>惠特：晶粒測試機。<br>大銀微系統：定位平台。</span></div>
-    </div>
-    <div class="route" style="--rc:#7a5cb8">
-      <h4>Insertion 3.5（封裝級）</h4>
-      <div class="r-row"><span class="k">測什麼</span><span class="v">裝進次封裝或測試座的光引擎全檢，加測雷射可靠度與外部雷射光源，合格才跟 ASIC 封在一起</span></div>
-      <div class="r-row"><span class="k">在哪測</span><span class="v">封測廠</span></div>
-      <div class="r-row"><span class="k">設備</span><span class="v">致茂：光引擎光電測試、雷射可靠度、外部雷射測試頭。<br>穎崴：光電測試座。</span></div>
-    </div>
-  </div>
-  <p class="fn cite">出處：摩根士丹利 2026-10-09 簡報第 49 頁；漢測 2026-11-16 法說；致茂 2026-10-29 法說；穎崴 2026-11-26 法說；ficonTEC 官方公告 2026-11-16；中信 2026-09-02 SEMICON 展會紀錄；大銀微系統 2026-11-11 法說。</p>
-
-  <h3 class="sub">五道各測什麼、誰在做</h3>
+  <h3 class="sub">每一道的細節</h3>
 
   <div class="ins-track rv" id="insTrack"></div>
-  <p class="fn cite">出處：摩根士丹利 2026-10-09 簡報第 49 頁、2026-10-26 報告；ficonTEC SEMICON Taiwan 簡報 2026-09-01、官方公告 2026-10-01／11-16；光焱 2026-09-17 法說；致茂 2026-10-29 法說；旺矽 2026-11-16 法說；漢測 2026-11-16 法說；穎崴 2026-11-26 法說；大銀微系統 2026-11-11 法說；欣銓 2026-10-27 法說；精測 2026-11-30 法說；鴻勁 2026-10-28 法說、經濟日報 2026-11-28；永豐 2026-12-01 簡報第 15 頁。旺矽 TS3000-DS／DTS650-DI 產品資料；富邦 2026-09-18（雍智）；凱基 2026-09-02、華南 2026-09-03 SEMICON 展會紀錄。</p>
+  <p class="fn cite">出處：摩根士丹利 2026-10-09 簡報第 49 頁、2026-10-26 報告；ficonTEC SEMICON Taiwan 簡報 2026-09-01、官方公告 2026-10-01／11-16；光焱 2026-09-17 法說；致茂 2026-10-29 法說；旺矽 2026-11-16 法說；漢測 2026-11-16 法說；穎崴 2026-11-26 法說；大銀微系統 2026-11-11 法說；欣銓 2026-10-27 法說；精測 2026-11-30 法說；鴻勁 2026-10-28 法說、經濟日報 2026-11-28；永豐 2026-12-01 簡報第 15 頁。旺矽 TS3000-DS／DTS650-DI 產品資料；富邦 2026-09-18（雍智）；凱基 2026-09-02、華南 2026-09-03、中信 2026-09-02 SEMICON 展會紀錄。</p>
 
   <h3 class="sub">封裝前的耦合組裝工站：FAU 貼合／耦光對位</h3>
   <div class="ins-track ins-wide rv" id="fauTrack" style="grid-template-columns:1fr"></div>
@@ -4174,7 +4156,7 @@ const ins=[
   "tt": "晶圓單面測試（含 1.5 快篩）",
   "ob": "鍵合前 PIC／EIC 晶圓；1.5 為鍵合後晶圓",
   "hot": 0,
-  "what": "PIC 單面頂測光功率、損耗、暗電流與頻寬；EIC 分開做電性 CP。光焱提出 Insertion 1.5，在鍵合後先做快速光學篩選。對位已縮到秒級，一顆 PIC 測完仍可能要 100 秒以上。",
+  "what": "PIC 單面頂測光功率、損耗、暗電流與頻寬；EIC 分開做電性 CP。光焱提出 Insertion 1.5，在鍵合後先以高通量光譜成像檢測機做快速光學篩選，先抓鍵合後光損缺陷。對位已縮到秒級，一顆 PIC 測完仍可能要 100 秒以上。",
   "pain": "光纖對位精度與測試時間；量產朝多站並測。單模光纖與波導截面積差約 800 倍，需奈米級對位",
   "ate": "ATE：Advantest「V93000-Triton」九軸奈米級自動光子對位、Teradyne Photon 100（2026/3 OFC 發表，單／雙面晶圓）。<br>探針台／探針：FormFactor CM300、TEL、TechnoProbe、ficonTEC、旺矽 TS2000-IFE。",
   "tw": [
@@ -4206,16 +4188,16 @@ const ins=[
   "tt": "光引擎全檢（3／3.5）",
   "ob": "3：晶粒級；3.5：封裝級光引擎",
   "hot": 1,
-  "what": "測全校準／DC、高速 E/O 與 O/E、光學環回及 S 參數；3.5 加測雷射可靠度與外部雷射光源，合格才與 ASIC 共封裝。",
+  "what": "有的流程把第 3 道再拆成兩段：3 是切割後的單顆光引擎，在晶圓廠、封測廠扎針、主動對位，測全校準／DC、高速 E/O 與 O/E、光學環回及 S 參數，篩出良品光引擎（KGOE）；3.5 是光引擎裝進次封裝或測試座後的全檢，在封測廠做，合格才接 ASIC，並加測雷射可靠度與外部雷射光源。",
   "pain": "晶粒對位、測試座精度與多通道測試時間。",
-  "ate": "晶粒探針台：TEL、ficonTEC。<br>ATE：Teradyne、Advantest。",
+  "ate": "晶粒探針台（主動對位）：TEL、ficonTEC、旺矽。<br>光引擎光電測試儀器：Anritsu。<br>ATE：Teradyne、Advantest。",
   "tw": [
-   "<b>致茂 2360</b>：58721 光引擎測試 2026/6 試產、已接 2027 第一季量產單，量產設備需求為試產 4–5 倍（2026-10）。",
-   "<b>旺矽 6223</b>：DTS650-DI 工程機已交三家、另三家陸續交，估 2027 上半年轉量產單（2026-11）。",
+   "<b>致茂 2360</b>：58721 光引擎光電測試機含雷射可靠度與外部雷射測試頭，2026/6 試產、已接 2027 第一季量產單，量產設備需求為試產 4–5 倍（2026-10）。",
+   "<b>旺矽 6223</b>：DTS650-DI 六家客戶已交三家工程機、另三家陸續交，估 2027 上半年轉量產單（2026-11）。",
    "<b>穎崴 6515</b>：光電測試座少量工程導入，預計 2027 小量、2028–29 放量（2026-11）。",
    "<b>漢測 7856</b>：承接 ficonTEC 晶粒級設備組裝與驗收，目標 2027 下半年放量（2026-11）。",
    "<b>大銀微系統 4576</b>：8 月已獲量產續單，定位平台能見度至 2027 年中（2026-11）。",
-   "<b>惠特 6706</b>：PIC 晶片測試機聚焦切割後通電與耦光（2026-09）。",
+   "<b>惠特 6706</b>：晶粒級 PIC 測試機聚焦切割後通電與耦光（2026-09）。",
    "<b>欣銓 3264</b>：已切入，CPO 至少三家客戶（2026-10）。",
    "<b>精測 6510</b>：Insertion 2、3 合作方案較有進展（2026-11）。"
   ]
@@ -4225,12 +4207,12 @@ const ins=[
   "tt": "模組測試（4O／4E → 4EO）",
   "ob": "ASIC＋多顆 OE 共封裝的 CPO 模組",
   "hot": 0,
-  "what": "2025–26 年 4O 光測與 4E 電測分開；2027 年起 4EO 光電同測，驗證光傳輸、誤碼率與訊號。<b>鴻勁光電同測機已於 2026 年 10 月底備妥，11–12 月與 ATE 整合驗證中，目標 2026 年底完成；客戶規劃 2027 年 2–4 月量產</b>",
+  "what": "2025–26 年 4O 光測與 4E 電測分開；2027 年起 4EO 光電同測，驗證光傳輸、插入損耗、光學環回、誤碼率、訊號與雙區溫控。<b>鴻勁光電同測機已於 2026 年 10 月底備妥，11–12 月與 ATE 整合驗證中，目標 2026 年底完成；客戶規劃 2027 年 2–4 月量產</b>",
   "pain": "散熱約 3000W、2027–28 目標 10kW，要主動熱控 ATC；ASIC 與光引擎熱負載不同，並同時完成多側光纖連接。",
-  "ate": "ATE＋ATC Handler＋Optical Load Board；Teradyne、Advantest｜OSAT：矽品、矽格、京元電（2H26 CPO FT 小量貢獻）",
+  "ate": "ATE＋ATC Handler＋Optical Load Board；Teradyne、Advantest｜4O 模組光測機＋自動光纖對接：Keysight、VIAVI、Anritsu、SENKO｜OSAT：矽品、矽格、京元電（2H26 CPO FT 小量貢獻）",
   "tw": [
    "<b>鴻勁 7769</b>：4EO 光電同測機已於 10 月底備妥，11–12 月整合驗證中；客戶規劃 2027 年 2–4 月量產，已預留月產能 20–30 台；機台估約 100 萬美元（不含光學量測儀器）（2026-11）。",
-   "<b>致茂 2360</b>：4O 模組光測（58711）已接 2027 第一季量產單；3160-H 高功耗 FT Handler 認證中（2026-10）。",
+   "<b>致茂 2360</b>：4O 模組光測（58711）已隨客戶試產出貨、接到 2027 第一季量產單；3160-H 高功耗 FT Handler 認證中（2026-10）。",
    "<b>穎崴 6515</b>：3,000W 以上液冷 HyperSocket 支援高功耗散熱（2026-11）。"
   ]
  },
