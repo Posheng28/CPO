@@ -403,6 +403,15 @@ table.tbl.stack-m .cv .chip{margin-right:4px}
 }
 /* ===== 手機版（≤600px）。只在這個區塊調整，電腦版不受影響 ===== */
 @media(max-width:600px){
+/* architecture-mobile-start */
+#architecture-switch{padding:14px 12px}
+#architecture-switch .as-layout{grid-template-columns:minmax(0,1fr)}
+#architecture-switch svg{min-width:640px}
+#architecture-switch .as-hint{display:block;font-size:14px;color:var(--mut)}
+#architecture-switch .as-controls{display:grid;grid-template-columns:1fr 1fr}
+#architecture-switch .as-controls button{padding:8px;font-size:15px}
+#architecture-switch .as-summary{min-height:0}
+/* architecture-mobile-end */
 /* distance-mobile-start */
 #distance-ruler{padding:0 12px 12px}
 #distance-ruler svg{min-width:720px}
@@ -1780,6 +1789,114 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
   <p class="fn cite">出處：元大 2026-09-21、中信 2026-09-24。電通道插損：Simple Tech Trend 2026-09-14（轉述美團於 CIOE 2026-09-09 芯·光論壇簡報）。</p>
 
   <h3 class="sub">NPO 與 CPO 各用哪些零件</h3>
+<!-- architecture-switch-start -->
+<div id="architecture-switch">
+<style>
+#architecture-switch{margin:20px 0;padding:20px;border:1px solid var(--rule2);background:var(--panel)}
+#architecture-switch .sub{margin:0 0 14px}
+#architecture-switch .as-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#architecture-switch button{font:inherit;cursor:pointer;color:var(--body)}
+#architecture-switch .as-controls button{border:1px solid var(--rule2);background:var(--paper);padding:8px 14px;min-height:44px;border-radius:4px}
+#architecture-switch .as-controls button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--panel)}
+#architecture-switch button:focus-visible,#architecture-switch .as-scroll:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#architecture-switch .as-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:18px;align-items:start}
+#architecture-switch .as-scroll{min-width:0;overflow-x:auto}
+#architecture-switch svg{display:block;width:100%;height:auto;font:18px var(--sans);fill:var(--ink)}
+#architecture-switch .part-box{fill:var(--paper);stroke:currentColor;stroke-width:2}
+#architecture-switch [data-part]{color:var(--teal)}
+#architecture-switch [data-state="消失"]{color:var(--mut)}
+#architecture-switch [data-state="消失"] .part-box{stroke-dasharray:5 4}
+#architecture-switch [data-state="移位"]{color:var(--amber)}
+#architecture-switch [data-state="新增"]{color:var(--green)}
+#architecture-switch .part-state{fill:currentColor;font-weight:700}
+#architecture-switch [data-part] circle{fill:currentColor}
+#architecture-switch .part-num{fill:var(--panel);font-size:16px}
+#architecture-switch [data-part].is-active>.part-box{stroke-width:5;fill:var(--rule)}
+#architecture-switch .as-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#architecture-switch .as-list button{width:100%;text-align:left;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);font-size:15px;line-height:1.55}
+#architecture-switch .as-list button.is-active{border-color:var(--ink);background:var(--paper)}
+#architecture-switch .as-list b{display:block}
+#architecture-switch .as-list .as-state{float:right;font-weight:700;color:var(--teal)}
+#architecture-switch .as-list [data-state="消失"] .as-state{color:var(--mut)}
+#architecture-switch .as-list [data-state="移位"] .as-state{color:var(--amber)}
+#architecture-switch .as-list [data-state="新增"] .as-state{color:var(--green)}
+#architecture-switch .as-key{display:flex;flex-wrap:wrap;gap:14px;font-size:15px;margin:12px 0}
+#architecture-switch .as-key span{border-left:4px solid;padding-left:7px}
+#architecture-switch .as-hint{display:none}
+#architecture-switch .as-summary{min-height:3.5em;font-size:16px}
+</style>
+<h3 class="sub">同一條路，四種做法</h3>
+<div class="as-controls" role="group" aria-label="選擇光互連架構">
+<button type="button" data-mode="0" aria-pressed="true">可插拔（DSP）</button><button type="button" data-mode="1" aria-pressed="false">LPO</button><button type="button" data-mode="2" aria-pressed="false">NPO</button><button type="button" data-mode="3" aria-pressed="false">CPO</button>
+</div>
+<p class="as-summary" aria-live="polite"></p>
+<div class="as-key"><span style="color:var(--teal)">保留</span><span style="color:var(--mut)">消失／未配置</span><span style="color:var(--amber)">移位</span><span style="color:var(--green)">新增</span></div>
+<p style="font-size:15px;color:var(--mut)">以可插拔為比較起點；移到或點選清單可亮起對應零件。</p>
+<div class="as-layout">
+<div class="as-scroll" tabindex="0" role="region" aria-label="架構示意圖，可左右捲動">
+<p class="as-hint">左右滑動看完整圖；下方清單可點選零件</p>
+<svg viewBox="0 0 800 1000" role="img" aria-labelledby="as-title as-desc">
+<title id="as-title">交換器晶片到光纖的零件路徑</title>
+<desc id="as-desc">切換架構後，光引擎移到面板、晶片旁電路板或同一封裝載板；完整零件狀態列於旁邊清單。</desc>
+<text x="30" y="32" fill="var(--amber)">實線：電路徑</text><text x="290" y="32" fill="var(--teal)">虛線：光路徑</text>
+<g fill="none" stroke-width="4"><path class="as-electric" stroke="var(--amber)"/><path class="as-optical" stroke="var(--teal)" stroke-dasharray="8 5"/><path class="as-supply" stroke="var(--teal)" stroke-dasharray="8 5"/></g>
+<g data-part="0" transform="translate(30 70)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">1</text><text x="35" y="26">交換器晶片</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="1" transform="translate(30 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">2</text><text x="35" y="26">封裝基板</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="2" transform="translate(290 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">3</text><text x="35" y="26">主機板走線</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="3" transform="translate(550 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">4</text><text x="35" y="26">面板／籠子</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="4" transform="translate(550 280)"><rect class="part-box" width="220" height="270" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">5</text><text x="35" y="26">光引擎／光模組</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="5" transform="translate(570 350)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">6</text><text x="35" y="26">DSP</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="6" transform="translate(570 420)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">7</text><text x="35" y="26">雷射</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="7" transform="translate(570 490)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">8</text><text x="35" y="26">PD 光偵測器</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="8" transform="translate(550 590)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">9</text><text x="35" y="26">FAU</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="9" transform="translate(550 760)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">10</text><text x="35" y="26">光纖與接頭</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="10" transform="translate(30 760)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">11</text><text x="35" y="26">ELS／保偏光纖</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="11" transform="translate(290 760)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">12</text><text x="35" y="26">機內光纖</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="12" transform="translate(290 70)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">13</text><text x="35" y="26">NPO 插座</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="13" transform="translate(30 900)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">14</text><text x="35" y="26">先進封裝／大載板</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="14" transform="translate(550 900)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">15</text><text x="35" y="26">薄膜濾光片</text><text class="part-state" x="35" y="53"></text></g>
+<text x="30" y="870" fill="var(--mut)">其他用料（位置不按比例）</text>
+</svg></div>
+<ol class="as-list"><li><button type="button" data-highlight="0" aria-pressed="false"><span class="as-state"></span><b>1 交換器晶片</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="1" aria-pressed="false"><span class="as-state"></span><b>2 封裝基板</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="2" aria-pressed="false"><span class="as-state"></span><b>3 主機板走線</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="3" aria-pressed="false"><span class="as-state"></span><b>4 面板／籠子</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="4" aria-pressed="false"><span class="as-state"></span><b>5 光引擎／光模組</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="5" aria-pressed="false"><span class="as-state"></span><b>6 DSP</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="6" aria-pressed="false"><span class="as-state"></span><b>7 雷射</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="7" aria-pressed="false"><span class="as-state"></span><b>8 PD 光偵測器</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="8" aria-pressed="false"><span class="as-state"></span><b>9 FAU</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="9" aria-pressed="false"><span class="as-state"></span><b>10 光纖與接頭</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="10" aria-pressed="false"><span class="as-state"></span><b>11 ELS／保偏光纖</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="11" aria-pressed="false"><span class="as-state"></span><b>12 機內光纖</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="12" aria-pressed="false"><span class="as-state"></span><b>13 NPO 插座</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="13" aria-pressed="false"><span class="as-state"></span><b>14 先進封裝／大載板</b><span class="as-detail"></span></button></li><li><button type="button" data-highlight="14" aria-pressed="false"><span class="as-state"></span><b>15 薄膜濾光片</b><span class="as-detail"></span></button></li></ol>
+</div>
+<span class="cite">沿用本頁「封裝形態演進」、「三種架構一張表」、「NPO 與 CPO 各用哪些零件」、「FAU 在 NPO 與 CPO 差在哪」及光偵測器段落。</span>
+<script>
+(()=>{
+const root=document.getElementById('architecture-switch');
+const names=[["交換器晶片","電訊號由 ASIC 出發。"],["封裝基板","承載晶片與電連接。"],["主機板走線","連到面板的電路徑。"],["面板／籠子","面板上的模組籠子與外殼。"],["光引擎／光模組","負責電光轉換。"],["DSP","處理模組內的高速訊號。"],["雷射","提供光源。"],["PD 光偵測器","把接收到的光轉成電。"],["FAU","把光纖對準光引擎。"],["光纖與接頭","連接外部光路。"],["ELS／保偏光纖","以外部雷射供光。"],["機內光纖","連接光引擎與面板，可搭配 Shuffle Box。"],["NPO 插座","讓近封裝光引擎可以抽換。"],["先進封裝／大載板","讓光引擎與 ASIC 共封裝。"],["薄膜濾光片","用料隨架構改變。"]];
+const states=[
+['保留','保留','保留','保留','保留','保留','保留','保留','保留','保留','消失','消失','消失','消失','保留'],
+['保留','保留','保留','保留','保留','消失','保留','保留','保留','保留','消失','消失','消失','消失','保留'],
+['保留','保留','保留','消失','移位','消失','移位','移位','移位','保留','新增','新增','新增','消失','保留'],
+['保留','保留','消失','消失','移位','消失','移位','移位','移位','保留','新增','新增','消失','新增','消失']
+];
+const summaries=['可插拔：電走到面板，在含 DSP、雷射與 PD 的光模組轉光。','LPO：保留面板上的光模組與電路徑，拿掉 DSP。','NPO：光引擎移到 ASIC 旁的電路板；這裡示意多數採用的外部光源、無 DSP 版本。','CPO：光引擎與 ASIC 共用封裝載板；長距離主機板電走線改由機內光纖銜接面板。'];
+const notes={
+0:{10:'雷射在模組內，未配置外部光源。',11:'可插拔的機內光纖用量很少。',12:'未使用 NPO 光引擎插座。',13:'未使用共封裝所需的先進封裝與大載板。'},
+1:{5:'LPO 拿掉模組內的 DSP。',10:'光源仍在模組內。',11:'延續可插拔封裝，機內光纖很少。',12:'未使用 NPO 光引擎插座。',13:'未使用共封裝所需的先進封裝與大載板。'},
+2:{2:'主機板電走線縮短到晶片旁。',3:'取消可插拔模組籠子與外殼；面板仍在。',4:'光引擎移到 ASIC 旁的電路板。',5:'多半不用；也有保留 DSP 的設計。',6:'多數移到 ELS；也有內建光源設計。',7:'隨光引擎移位，可用獨立或整合式 PD。',8:'接在獨立光引擎上，不一定可拆。',10:'多數採用外部雷射與保偏光纖。',12:'新增可抽換光引擎的插座。',13:'不需要 CPO 的先進封裝與大載板。',14:'仍要使用，用量較大。'},
+3:{1:'光引擎與 ASIC 封在同一片載板。',2:'取消通往面板的長電路徑，並非整張主機板消失。',3:'取消可插拔模組籠子與外殼；面板仍在。',4:'光引擎移到 ASIC 的封裝載板。',5:'不用模組 DSP。',6:'雷射外置，改由 ELS 供光。',7:'隨光引擎移到共封裝位置。',8:'接在共封裝光引擎上，多半做成可拆。',10:'使用外部雷射與保偏光纖。',12:'一般不用；仍有例外設計。',13:'新增先進封裝與大尺寸載板。',14:'本頁用料表所列 CPO 現在不用。'}
+};
+const nodes=[...root.querySelectorAll('[data-part]')],rows=[...root.querySelectorAll('[data-highlight]')],tabs=[...root.querySelectorAll('[data-mode]')];
+function highlight(n){nodes.forEach((e,i)=>e.classList.toggle('is-active',i===n));rows.forEach((e,i)=>{e.classList.toggle('is-active',i===n);e.setAttribute('aria-pressed',String(i===n))})}
+function render(mode){
+ tabs.forEach((e,i)=>e.setAttribute('aria-pressed',String(i===mode)));
+ root.querySelector('.as-summary').textContent=summaries[mode];
+ states[mode].forEach((state,i)=>{nodes[i].dataset.state=state;nodes[i].querySelector('.part-state').textContent=state+(i===6&&mode>1?' → ELS':'');rows[i].dataset.state=state;rows[i].querySelector('.as-state').textContent=state;rows[i].querySelector('.as-detail').textContent=notes[mode][i]||names[i][1]});
+ const x=mode<2?550:mode===2?290:30;
+ [4,5,6,7,8].forEach(i=>{const y=[280,350,420,490,590][i-4];nodes[i].setAttribute('transform','translate('+(x+([5,6,7].includes(i)?20:0))+' '+y+')')});
+ root.querySelector('.as-electric').setAttribute('d',mode<2?'M140 140V170 M250 205H290 M510 205H550 M660 240V280':mode===2?'M140 140V170 M250 205H290 M400 240V280':'M140 140V170 M140 240V280');
+ root.querySelector('.as-optical').setAttribute('d',mode<2?'M660 550V590 M660 660V760':'M'+(x+110)+' 550V590 M'+(x+110)+' 660V700H400V760 M510 795H550');
+ root.querySelector('.as-supply').setAttribute('d',mode>1?'M140 760V720H'+(x+240)+'V450H'+(x+210):'');
+ highlight(-1);
+}
+ tabs.forEach((b,i)=>{b.addEventListener('click',()=>render(i));b.addEventListener('keydown',e=>{let n;if(e.key==='ArrowRight')n=(i+1)%4;else if(e.key==='ArrowLeft')n=(i+3)%4;else if(e.key==='Home')n=0;else if(e.key==='End')n=3;else return;e.preventDefault();tabs[n].focus();render(n)})});
+ rows.forEach((b,i)=>{b.addEventListener('mouseenter',()=>highlight(i));b.addEventListener('focus',()=>highlight(i));b.addEventListener('click',()=>highlight(i))});
+ render(0);
+})();
+</script>
+</div>
+<!-- architecture-switch-end -->
   <p class="note rv"><b>NPO 與 CPO 的光學零件幾乎一樣，差在電與封裝。</b>光引擎、FAU 兩邊都要；NPO 多一個插座，CPO 要先進封裝與大尺寸載板。</p>
   <table class="tbl full stack-m rv">
     <thead><tr><th>零件</th><th>可插拔模組</th><th>NPO 近封裝</th><th>CPO 共封裝</th></tr></thead>
