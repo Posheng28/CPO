@@ -404,19 +404,19 @@ table.tbl.stack-m .cv .chip{margin-right:4px}
 /* ===== 手機版（≤600px）。只在這個區塊調整，電腦版不受影響 ===== */
 @media(max-width:600px){
 /* architecture-mobile-start */
-#architecture-switch{padding:14px 12px}
-#architecture-switch .as-layout{grid-template-columns:minmax(0,1fr)}
-#architecture-switch svg{min-width:640px}
-#architecture-switch .as-hint{display:block;font-size:14px;color:var(--mut)}
-#architecture-switch .as-controls{display:grid;grid-template-columns:1fr 1fr}
-#architecture-switch .as-controls button{padding:8px;font-size:15px}
-#architecture-switch .as-summary{min-height:0}
+body #architecture-switch{padding:14px 12px}
+body #architecture-switch .as-layout{grid-template-columns:minmax(0,1fr)}
+body #architecture-switch svg{min-width:640px}
+body #architecture-switch .as-hint{display:block;font-size:14px;color:var(--mut)}
+body #architecture-switch .as-controls{display:grid;grid-template-columns:1fr 1fr}
+body #architecture-switch .as-controls button{padding:8px;font-size:15px}
+body #architecture-switch .as-summary{min-height:0}
 /* architecture-mobile-end */
 /* distance-mobile-start */
-#distance-ruler{padding:0 12px 12px}
-#distance-ruler svg{min-width:720px}
-#distance-ruler .dr-hint{display:block;font-size:14px;color:var(--mut)}
-#distance-ruler .dr-places{grid-template-columns:1fr 1fr;font-size:15px}
+body #distance-ruler{padding:0 12px 12px}
+body #distance-ruler svg{min-width:720px}
+body #distance-ruler .dr-hint{display:block;font-size:14px;color:var(--mut)}
+body #distance-ruler .dr-places{grid-template-columns:1fr 1fr;font-size:15px}
 /* distance-mobile-end */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{padding:0 16px}
@@ -1844,7 +1844,7 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
 <g data-part="1" transform="translate(30 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">2</text><text x="35" y="26">封裝基板</text><text class="part-state" x="35" y="53"></text></g>
 <g data-part="2" transform="translate(290 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">3</text><text x="35" y="26">主機板走線</text><text class="part-state" x="35" y="53"></text></g>
 <g data-part="3" transform="translate(550 170)"><rect class="part-box" width="220" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">4</text><text x="35" y="26">面板／籠子</text><text class="part-state" x="35" y="53"></text></g>
-<g data-part="4" transform="translate(550 280)"><rect class="part-box" width="220" height="270" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">5</text><text x="35" y="26">光引擎／光模組</text><text class="part-state" x="35" y="53"></text></g>
+<g data-part="4" transform="translate(550 280)"><rect class="part-box" width="220" height="290" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">5</text><text x="35" y="26">光引擎／光模組</text><text class="part-state" x="35" y="53"></text></g>
 <g data-part="5" transform="translate(570 350)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">6</text><text x="35" y="26">DSP</text><text class="part-state" x="35" y="53"></text></g>
 <g data-part="6" transform="translate(570 420)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">7</text><text x="35" y="26">雷射</text><text class="part-state" x="35" y="53"></text></g>
 <g data-part="7" transform="translate(570 490)"><rect class="part-box" width="190" height="70" rx="6"/><circle cx="16" cy="20" r="12"/><text class="part-num" x="16" y="26" text-anchor="middle">8</text><text x="35" y="26">PD 光偵測器</text><text class="part-state" x="35" y="53"></text></g>
@@ -1886,7 +1886,7 @@ function render(mode){
  const x=mode<2?550:mode===2?290:30;
  [4,5,6,7,8].forEach(i=>{const y=[280,350,420,490,590][i-4];nodes[i].setAttribute('transform','translate('+(x+([5,6,7].includes(i)?20:0))+' '+y+')')});
  root.querySelector('.as-electric').setAttribute('d',mode<2?'M140 140V170 M250 205H290 M510 205H550 M660 240V280':mode===2?'M140 140V170 M250 205H290 M400 240V280':'M140 140V170 M140 240V280');
- root.querySelector('.as-optical').setAttribute('d',mode<2?'M660 550V590 M660 660V760':'M'+(x+110)+' 550V590 M'+(x+110)+' 660V700H400V760 M510 795H550');
+ root.querySelector('.as-optical').setAttribute('d',mode<2?'M660 570V590 M660 660V760':'M'+(x+110)+' 570V590 M'+(x+110)+' 660V700H400V760 M510 795H550');
  root.querySelector('.as-supply').setAttribute('d',mode>1?'M140 760V720H'+(x+240)+'V450H'+(x+210):'');
  highlight(-1);
 }
