@@ -403,6 +403,12 @@ table.tbl.stack-m .cv .chip{margin-right:4px}
 }
 /* ===== 手機版（≤600px）。只在這個區塊調整，電腦版不受影響 ===== */
 @media(max-width:600px){
+/* distance-mobile-start */
+#distance-ruler{padding:0 12px 12px}
+#distance-ruler svg{min-width:720px}
+#distance-ruler .dr-hint{display:block;font-size:14px;color:var(--mut)}
+#distance-ruler .dr-places{grid-template-columns:1fr 1fr;font-size:15px}
+/* distance-mobile-end */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .wrap{padding:0 16px}
 nav.toc .in{padding:0 8px}
@@ -621,6 +627,54 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
   <div class="st"><div class="v">約 20<small>%</small></div><div class="k">CPO 整體封裝良率——光纖對準晶片是量產關鍵（第 05 章）</div></div>
 </div>
 
+<!-- distance-ruler-start -->
+<div id="distance-ruler">
+<style>
+#distance-ruler{margin:30px 0;border:1px solid var(--rule2);background:var(--panel);padding:0 20px 16px}
+#distance-ruler .sub{margin-top:20px}
+#distance-ruler .dr-scroll{overflow-x:auto}
+#distance-ruler svg{display:block;width:100%;height:auto;font-family:var(--sans);font-size:16px;color:var(--body)}
+#distance-ruler .dr-hint{display:none}
+#distance-ruler .dr-places{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;font-size:16px}
+#distance-ruler .dr-places div{border-top:3px solid var(--teal);padding-top:8px}
+#distance-ruler .dr-places div:last-child{border-color:var(--red)}
+#distance-ruler .dr-places b{display:block}
+#distance-ruler .note{margin-bottom:0}
+</style>
+<h3 class="sub">電訊號要跑多遠</h3>
+<p class="dr-hint">左右滑動看完整距離尺</p>
+<div class="dr-scroll" tabindex="0" role="region" aria-label="對數距離尺，可左右捲動">
+<svg viewBox="0 0 900 350" role="img" aria-labelledby="dr-title dr-desc">
+<title id="dr-title">從晶片到光纖的距離尺度</title>
+<desc id="dr-desc">每格十倍。可插拔電路徑十五至三十公分，NPO 一至七公分，CPO 一公分內。虛線只表示光纖相對尺度，不是規格上下限。</desc>
+<g stroke="var(--rule)" stroke-dasharray="3 5"><path d="M60 38V304"/><path d="M190 38V304"/><path d="M320 38V304"/><path d="M450 38V304"/><path d="M580 38V304"/><path d="M710 38V304"/><path d="M840 38V304"/></g>
+<path d="M60 38H840" stroke="var(--ink)"/>
+<g fill="var(--ink)" text-anchor="middle"><text x="60" y="26">1 mm</text><text x="190" y="26">1 cm</text><text x="320" y="26">10 cm</text><text x="450" y="26">1 m</text><text x="580" y="26">10 m</text><text x="710" y="26">100 m</text><text x="840" y="26">1 km</text></g>
+<g fill="var(--amber)" stroke="var(--amber)">
+<path d="M343 92H382" stroke-width="9" stroke-linecap="round"/><text x="410" y="98" stroke="none">電｜晶片到面板 PCB：15–30 cm</text>
+<path d="M386 142H450" stroke-width="9" stroke-linecap="round"/><text x="470" y="148" stroke="none">電｜機櫃內銅纜：1 公尺</text>
+</g>
+<g fill="var(--teal)" stroke="var(--teal)">
+<path d="M450 192H580" stroke-width="7" stroke-dasharray="9 6"/><text x="600" y="198" stroke="none">光｜跳線（相對位置）</text>
+<path d="M580 238H840" stroke-width="7" stroke-dasharray="9 6"/><text x="490" y="266" stroke="none">光｜主幹光纖（相對位置）</text>
+</g>
+<g stroke-width="8" stroke-linecap="round">
+<path d="M60 300H187" stroke="var(--red)"/>
+<path d="M190 321H300" stroke="var(--green)"/>
+<path d="M343 300H382" stroke="var(--amber)"/>
+</g>
+<g fill="var(--ink)"><text x="60" y="285">CPO：1 cm 內</text><text x="195" y="346">NPO：1–7 cm</text><text x="402" y="306">可插拔／LPO：面板端轉光</text></g>
+</svg></div>
+<div class="dr-places">
+<div><b>可插拔</b>在面板光模組轉光<br>電走 15–30 cm</div>
+<div><b>LPO</b>仍在面板光模組轉光<br>拿掉 DSP</div>
+<div><b>NPO</b>在晶片旁的電路板轉光<br>電走 1–7 cm</div>
+<div><b>CPO</b>在同一片封裝載板轉光<br>電走 1 cm 內</div>
+</div>
+<p class="note">轉光越靠近晶片，電路徑越短；虛線僅示相對尺度，非傳輸規格。</p>
+<span class="cite">沿用本頁「三種架構一張表」、「封裝形態演進」及卷首機櫃內銅纜敘述。</span>
+</div>
+<!-- distance-ruler-end -->
 <h3 class="sub">這份報告的順序</h3>
 <div class="flow rv" id="readmap">
   <div class="s"><div class="p">原理</div><div class="t"><a href="#core">第 01–04 章</a></div><div class="d">為什麼要用光、光模組怎麼分層、每一層有哪些技術路線</div></div>
