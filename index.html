@@ -401,8 +401,49 @@ table.tbl.stack-m td:first-child::before{content:none}
 table.tbl.stack-m td:has(.chip){white-space:normal}
 table.tbl.stack-m .cv .chip{margin-right:4px}
 }
+/* bit-journey-style-start */
+#bit-journey{margin:24px 0 32px;padding:22px;border:1px solid var(--rule2);background:var(--panel);min-width:0}
+#bit-journey h3{font:800 24px var(--serif);color:var(--ink);margin-bottom:8px}
+#bit-journey .bj-intro{color:var(--mut);font-size:16px;margin-bottom:18px}
+#bit-journey .bj-stops{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;margin-bottom:18px}
+#bit-journey button{font:600 15px var(--sans);border:1px solid var(--rule2);background:var(--paper);color:var(--body);padding:9px 5px;cursor:pointer;min-height:44px}
+#bit-journey .bj-stops button{border-top:3px solid var(--rule2)}
+#bit-journey .bj-stops button span{display:block;font:700 18px var(--serif)}
+#bit-journey button[aria-current="step"]{border-color:var(--teal);background:var(--teal);color:var(--panel)}
+#bit-journey button:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+#bit-journey button:disabled{opacity:.45;cursor:default}
+#bit-journey .bj-window{overflow:hidden;border:1px solid var(--rule);background:var(--paper)}
+#bit-journey figure[hidden]{display:none}
+#bit-journey svg{display:block;width:100%;height:auto;min-width:0;max-height:360px;font-family:var(--sans)}
+#bit-journey svg text{font-size:20px;fill:var(--ink);text-anchor:middle}
+#bit-journey .bj-object{fill:var(--panel);stroke:var(--rule2);stroke-width:2}
+#bit-journey .bj-focus{fill:none;stroke:var(--teal);stroke-width:3;stroke-dasharray:7 5}
+#bit-journey .bj-electric{fill:none;stroke:var(--amber);stroke-width:5}
+#bit-journey .bj-optical{fill:none;stroke:var(--teal);stroke-width:5}
+#bit-journey figcaption{padding:16px 20px;border-top:1px solid var(--rule);min-height:154px}
+#bit-journey h4{font-size:21px;color:var(--ink);margin:6px 0}
+#bit-journey .bj-signal{font-size:15px;font-weight:700;color:var(--teal-d)}
+#bit-journey figcaption p{font-size:17px;line-height:1.7}
+#bit-journey .bj-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+#bit-journey .bj-pager button{padding:10px 18px}
+#bit-journey .bj-count{font-size:15px;color:var(--mut)}
+/* bit-journey-style-end */
 /* ===== 手機版（≤600px）。只在這個區塊調整，電腦版不受影響 ===== */
 @media(max-width:600px){
+
+/* bit-journey-mobile-start */
+body #bit-journey{padding:14px 10px}
+body #bit-journey .bj-stops{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body #bit-journey .bj-stops button span{display:inline;margin-right:6px;font-size:16px}
+body #bit-journey .bj-stops button{font-size:14px;padding:7px 3px}
+body #bit-journey h3{font-size:21px}
+body #bit-journey svg{width:100%;min-width:0;max-height:none}
+body #bit-journey figcaption{padding:12px;min-height:0}
+body #bit-journey figcaption p{font-size:16px}
+body #bit-journey h4{font-size:19px}
+body #bit-journey .bj-pager{gap:5px;flex-wrap:wrap}
+body #bit-journey .bj-pager button{padding:9px 10px;font-size:14px}
+/* bit-journey-mobile-end */
 /* architecture-mobile-start */
 body #architecture-switch{padding:14px 12px}
 body #architecture-switch .as-layout{grid-template-columns:minmax(0,1fr)}
@@ -1095,6 +1136,66 @@ table.tbl.num thead th{letter-spacing:0;font-size:13px}
     <div class="ch-tt"><h2>光通訊架構分層：每一層誰做什麼</h2></div>
   </div>
   <p class="lede">把「光引擎／光模組」從頭到尾切成幾層。發射端（Tx）：電→光；接收端（Rx）：光→電。</p>
+
+
+  <!-- bit-journey-start -->
+  <div id="bit-journey" role="region" aria-labelledby="bj-title" tabindex="0">
+    <h3 id="bj-title">一個 bit 的旅程</h3>
+    <p class="bj-intro">從機房逐層放大，再跟著發射端的電訊號轉成光。琥珀色線是電，藍綠色線是光；示意圖不按實際比例。聚焦此區後可用鍵盤左右鍵切換。</p>
+    <div class="bj-stops" role="group" aria-label="旅程站點"><button type="button" data-bj-step="0" aria-controls="bj-scene-0" aria-current="step"><span>01</span>機房</button><button type="button" data-bj-step="1" aria-controls="bj-scene-1"><span>02</span>機櫃</button><button type="button" data-bj-step="2" aria-controls="bj-scene-2"><span>03</span>交換器</button><button type="button" data-bj-step="3" aria-controls="bj-scene-3"><span>04</span>前面板</button><button type="button" data-bj-step="4" aria-controls="bj-scene-4"><span>05</span>板上走線</button><button type="button" data-bj-step="5" aria-controls="bj-scene-5"><span>06</span>晶片封裝</button><button type="button" data-bj-step="6" aria-controls="bj-scene-6"><span>07</span>光引擎</button><button type="button" data-bj-step="7" aria-controls="bj-scene-7"><span>08</span>PIC／EIC</button><button type="button" data-bj-step="8" aria-controls="bj-scene-8"><span>09</span>FAU</button></div>
+    <div class="bj-window" aria-live="polite" aria-atomic="true">
+      <figure id="bj-scene-0"><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-0"><title id="bj-svg-0">從機房看見連線：光｜機櫃間的光纖</title><rect x="35" y="65" width="80" height="150" rx="5" class="bj-object"/><rect x="43" y="75" width="64" height="24" rx="5" class="bj-object"/><rect x="43" y="101" width="64" height="24" rx="5" class="bj-object"/><rect x="43" y="127" width="64" height="24" rx="5" class="bj-object"/><rect x="43" y="153" width="64" height="24" rx="5" class="bj-object"/><rect x="43" y="179" width="64" height="24" rx="5" class="bj-object"/><rect x="145" y="65" width="80" height="150" rx="5" class="bj-object"/><rect x="153" y="75" width="64" height="24" rx="5" class="bj-object"/><rect x="153" y="101" width="64" height="24" rx="5" class="bj-object"/><rect x="153" y="127" width="64" height="24" rx="5" class="bj-object"/><rect x="153" y="153" width="64" height="24" rx="5" class="bj-object"/><rect x="153" y="179" width="64" height="24" rx="5" class="bj-object"/><rect x="255" y="65" width="80" height="150" rx="5" class="bj-object"/><rect x="263" y="75" width="64" height="24" rx="5" class="bj-object"/><rect x="263" y="101" width="64" height="24" rx="5" class="bj-object"/><rect x="263" y="127" width="64" height="24" rx="5" class="bj-object"/><rect x="263" y="153" width="64" height="24" rx="5" class="bj-object"/><rect x="263" y="179" width="64" height="24" rx="5" class="bj-object"/><rect x="365" y="65" width="80" height="150" rx="5" class="bj-object"/><rect x="373" y="75" width="64" height="24" rx="5" class="bj-object"/><rect x="373" y="101" width="64" height="24" rx="5" class="bj-object"/><rect x="373" y="127" width="64" height="24" rx="5" class="bj-object"/><rect x="373" y="153" width="64" height="24" rx="5" class="bj-object"/><rect x="373" y="179" width="64" height="24" rx="5" class="bj-object"/><path d="M75 65V35H405V65 M185 65V45H295V65" class="bj-optical"/><rect x="140" y="55" width="90" height="170" rx="5" class="bj-focus"/><text x="240" y="255">光纖連起設備</text></svg><figcaption><span class="bj-signal">光｜機櫃間的光纖</span><h4>從機房看見連線</h4><p>先沿著光纖找交換器，再逐層打開設備；這是空間導覽，後面再看晶片送出 bit 的路徑。</p></figcaption></figure>
+      <figure id="bj-scene-1" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-1"><title id="bj-svg-1">鎖定機櫃裡的交換器：光＋電｜機櫃裡有不同連線</title><rect x="120" y="25" width="240" height="220" rx="5" class="bj-object"/><rect x="128" y="35" width="224" height="38" rx="5" class="bj-object"/><rect x="128" y="75" width="224" height="38" rx="5" class="bj-object"/><rect x="128" y="115" width="224" height="38" rx="5" class="bj-object"/><rect x="128" y="155" width="224" height="38" rx="5" class="bj-object"/><rect x="128" y="195" width="224" height="38" rx="5" class="bj-object"/><rect x="128" y="106" width="224" height="37" rx="5" class="bj-focus"/><path d="M360 125H435V55" class="bj-optical"/><text x="240" y="275">框內：交換器</text></svg><figcaption><span class="bj-signal">光＋電｜機櫃裡有不同連線</span><h4>鎖定機櫃裡的交換器</h4><p>把視線移到一台交換器：光纖接到設備，交換器內還有電訊號的路徑。</p></figcaption></figure>
+      <figure id="bj-scene-2" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-2"><title id="bj-svg-2">打開交換器的外殼：電＋光｜轉換位置隨架構改變</title><rect x="45" y="70" width="390" height="145" rx="5" class="bj-object"/><path d="M45 70L85 40H455V185L435 215 M435 70L455 40" class="bj-focus"/><rect x="65" y="162" width="350" height="35" rx="5" class="bj-object"/><rect x="75" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="123" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="171" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="219" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="267" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="315" y="169" width="35" height="20" rx="5" class="bj-object"/><rect x="363" y="169" width="35" height="20" rx="5" class="bj-object"/><text x="240" y="115">機殼內：電路板與晶片</text><text x="240" y="260">前面板朝向光纖</text></svg><figcaption><span class="bj-signal">電＋光｜轉換位置隨架構改變</span><h4>打開交換器的外殼</h4><p>可插拔在前面板的模組轉光；CPO 把光引擎移到交換器晶片的封裝上。</p></figcaption></figure>
+      <figure id="bj-scene-3" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-3"><title id="bj-svg-3">可插拔：在面板把電轉成光：電 → 光｜可插拔光模組</title><rect x="35" y="55" width="410" height="165" rx="5" class="bj-object"/><rect x="65" y="95" width="140" height="75" rx="5" class="bj-object"/><rect x="245" y="95" width="130" height="75" rx="5" class="bj-object"/><text x="135" y="140">光模組</text><text x="310" y="140">插槽</text><path d="M35 130H65" class="bj-electric"/><path d="M205 130H230V245H410" class="bj-optical"/><text x="110" y="260">接出光纖</text></svg><figcaption><span class="bj-signal">電 → 光｜可插拔光模組</span><h4>可插拔：在面板把電轉成光</h4><p>交換器晶片的電訊號先走到前面板，再由插在這裡的光模組轉成光。</p></figcaption></figure>
+      <figure id="bj-scene-4" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-4"><title id="bj-svg-4">可插拔：電要穿過電路板：電｜晶片到面板 15–30 cm</title><rect x="35" y="35" width="410" height="220" rx="5" class="bj-object"/><rect x="65" y="70" width="110" height="90" rx="5" class="bj-object"/><text x="120" y="120">ASIC</text><rect x="325" y="170" width="95" height="55" rx="5" class="bj-object"/><text x="372" y="204">模組</text><path d="M175 110H225V195H325 M175 130H205V215H325" class="bj-electric"/><text x="300" y="80">15–30 cm</text><text x="240" y="280">電路板走線</text></svg><figcaption><span class="bj-signal">電｜晶片到面板 15–30 cm</span><h4>可插拔：電要穿過電路板</h4><p>可插拔的電路徑較長；CPO 在封裝上轉光，縮短這段高速電訊號走線。</p></figcaption></figure>
+      <figure id="bj-scene-5" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-5"><title id="bj-svg-5">CPO：把轉換位置拉近：電｜ASIC 到光引擎 1 cm 內</title><rect x="50" y="45" width="380" height="200" rx="5" class="bj-object"/><rect x="170" y="100" width="140" height="100" rx="5" class="bj-object"/><text x="240" y="158">ASIC</text><rect x="65" y="110" width="70" height="80" rx="5" class="bj-object"/><text x="100" y="155">OE</text><rect x="345" y="110" width="70" height="80" rx="5" class="bj-object"/><text x="380" y="155">OE</text><path d="M135 150H170 M310 150H345" class="bj-electric"/><rect x="335" y="100" width="90" height="100" rx="5" class="bj-focus"/><text x="240" y="75">共同封裝</text><text x="240" y="280">放大右側光引擎</text></svg><figcaption><span class="bj-signal">電｜ASIC 到光引擎 1 cm 內</span><h4>CPO：把轉換位置拉近</h4><p>光引擎與 ASIC 放在同一個封裝裡，電訊號不必一路跑到前面板才轉光。</p></figcaption></figure>
+      <figure id="bj-scene-6" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-6"><title id="bj-svg-6">光引擎接手電光轉換：電 → 光｜CPO 光引擎</title><rect x="80" y="45" width="320" height="210" rx="5" class="bj-object"/><rect x="110" y="85" width="100" height="100" rx="5" class="bj-object"/><rect x="250" y="85" width="120" height="100" rx="5" class="bj-object"/><text x="160" y="140">EIC</text><text x="310" y="140">PIC</text><path d="M30 135H110 M210 135H250" class="bj-electric"/><path d="M370 135H450" class="bj-optical"/><text x="240" y="225">光引擎 OE</text><rect x="100" y="75" width="280" height="120" rx="5" class="bj-focus"/></svg><figcaption><span class="bj-signal">電 → 光｜CPO 光引擎</span><h4>光引擎接手電光轉換</h4><p>PIC 與驅動、放大電路組成光引擎；沿著發射方向，電訊號在這裡交給光。</p></figcaption></figure>
+      <figure id="bj-scene-7" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-7"><title id="bj-svg-7">用電控制，把資料載到光上：電＋光｜EIC 驅動，PIC 調變</title><rect x="65" y="35" width="350" height="75" rx="5" class="bj-object"/><text x="240" y="80">EIC：驅動器</text><path d="M240 110V160" class="bj-electric"/><rect x="65" y="150" width="350" height="100" rx="5" class="bj-object"/><path d="M25 200H170 M310 200H455" class="bj-optical"/><rect x="170" y="175" width="140" height="50" rx="5" class="bj-object"/><text x="240" y="207">調變器</text><text x="240" y="280">PIC：波導與調變器</text></svg><figcaption><span class="bj-signal">電＋光｜EIC 驅動，PIC 調變</span><h4>用電控制，把資料載到光上</h4><p>發射端的 EIC 驅動調變器，PIC 裡的波導與調變器處理光，讓光帶著資料送出。</p></figcaption></figure>
+      <figure id="bj-scene-8" hidden><svg viewBox="0 0 480 310" role="img" aria-labelledby="bj-svg-8"><title id="bj-svg-8">對準光纖，把光接出去：光｜PIC 接到光纖</title><rect x="35" y="85" width="125" height="130" rx="5" class="bj-object"/><text x="98" y="155">PIC</text><rect x="205" y="70" width="120" height="160" rx="5" class="bj-object"/><text x="265" y="55">FAU</text><path d="M160 110H445" class="bj-optical"/><path d="M160 138H445" class="bj-optical"/><path d="M160 166H445" class="bj-optical"/><path d="M160 194H445" class="bj-optical"/><text x="380" y="260">光纖</text><text x="240" y="290">發射方向：由左往右</text></svg><figcaption><span class="bj-signal">光｜PIC 接到光纖</span><h4>對準光纖，把光接出去</h4><p>FAU 把一排光纖固定好、對準晶片；帶著資料的光接入光纖，繼續通往另一端。</p></figcaption></figure>
+    </div>
+    <div class="bj-pager"><button type="button" data-bj-prev disabled>← 上一站</button><span class="bj-count">第 <span data-bj-count>1</span> / 9 站</span><button type="button" data-bj-next>下一站 →</button></div>
+    <span class="cite">內容依據：卷首距離尺、第 02 章名詞對照與第 03 章架構用料比較。SVG 為原創示意。</span>
+    <noscript><p>請啟用 JavaScript 以切換其餘站點。</p></noscript>
+  </div>
+  <script>
+  (()=>{
+    const root=document.getElementById('bit-journey');
+    const stops=[...root.querySelectorAll('[data-bj-step]')];
+    const scenes=[...root.querySelectorAll('figure')];
+    const prev=root.querySelector('[data-bj-prev]'),next=root.querySelector('[data-bj-next]');
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let current=0,animation;
+    function show(index){
+      if(index<0||index>=scenes.length||index===current)return;
+      const forward=index>current;
+      if(animation)animation.cancel();
+      scenes[current].hidden=true;
+      stops[current].removeAttribute('aria-current');
+      current=index;scenes[current].hidden=false;
+      stops[current].setAttribute('aria-current','step');
+      root.querySelector('[data-bj-count]').textContent=current+1;
+      prev.disabled=current===0;next.disabled=current===scenes.length-1;
+      if(!motion.matches&&scenes[current].querySelector('svg').animate){
+        animation=scenes[current].querySelector('svg').animate([
+          {transform:forward?'scale(.82)':'scale(1.18)',opacity:.25},
+          {transform:'scale(1)',opacity:1}
+        ],{duration:380,easing:'cubic-bezier(.2,.7,.3,1)'});
+      }
+    }
+    stops.forEach((button,i)=>button.addEventListener('click',()=>show(i)));
+    prev.addEventListener('click',()=>show(current-1));
+    next.addEventListener('click',()=>show(current+1));
+    root.addEventListener('keydown',event=>{
+      if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+      if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+      event.preventDefault();show(current+(event.key==='ArrowRight'?1:-1));
+      stops[current].focus({preventScroll:true});
+    });
+    motion.addEventListener('change',()=>{if(motion.matches&&animation)animation.cancel()});
+  })();
+  </script>
+  <!-- bit-journey-end -->
 
   <h3 class="sub">名詞對照</h3>
   <table class="tbl full rv kv">
